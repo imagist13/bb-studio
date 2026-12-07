@@ -19,12 +19,22 @@
 
 import { afterEach, beforeEach, describe, it, expect } from 'vitest';
 
+// The first cold import of this module pulls in a large dependency graph; in
+// the full concurrent suite its transform/resolve can exceed the default 10s
+// budget even though it resolves quickly in isolation. Same treatment as the
+// PreviewPanel smoke test.
+const IMPORT_TIMEOUT_MS = 60000;
+
 describe('OfficeWatchViewer module shape', () => {
-  it('module loads and exposes a default export', async () => {
-    const mod = await import('@/renderer/pages/conversation/Preview/components/viewers/OfficeWatchViewer');
-    expect(mod).toBeDefined();
-    expect(mod.default).toBeDefined();
-  });
+  it(
+    'module loads and exposes a default export',
+    async () => {
+      const mod = await import('@/renderer/pages/conversation/Preview/components/viewers/OfficeWatchViewer');
+      expect(mod).toBeDefined();
+      expect(mod.default).toBeDefined();
+    },
+    IMPORT_TIMEOUT_MS
+  );
 
   it('default export is a function (React component)', async () => {
     const mod = await import('@/renderer/pages/conversation/Preview/components/viewers/OfficeWatchViewer');
