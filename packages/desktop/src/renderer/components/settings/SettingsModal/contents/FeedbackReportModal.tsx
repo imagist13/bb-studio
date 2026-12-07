@@ -110,7 +110,7 @@ const FeedbackReportModal: React.FC<FeedbackReportModalProps> = ({
 
   // Auto-focus the description textarea when the modal opens so users can
   // start typing immediately. Deferred one frame after the open transition so
-  // ModalWrapper's internal focus lock has finished installing its traps.
+  // The modal's internal focus lock has finished installing its traps.
   useEffect(() => {
     if (!visible) return;
     const id = window.setTimeout(() => {

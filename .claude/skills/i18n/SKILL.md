@@ -120,8 +120,9 @@ Match the module to the feature area. If no module fits, consider whether a new 
 
 - [ ] `en-US/<module>.json` — reference language (added in Step 3)
 - [ ] `zh-CN/<module>.json` — added
-- [ ] `zh-TW/<module>.json` — added
 - [ ] Any other language listed in `src/common/config/i18n-config.json` → `supportedLanguages` — added
+
+The app currently ships only English (`en-US`) and Simplified Chinese (`zh-CN`).
 
 A key missing from even one locale will cause `node scripts/check-i18n.js` to fail in CI.
 
@@ -209,17 +210,6 @@ import { Trans } from 'react-i18next';
 </Trans>;
 ```
 
-## zh-TW Maintenance
-
-Most terms can be auto-converted from zh-CN, but some need manual review:
-
-| zh-CN | zh-TW | Notes          |
-| ----- | ----- | -------------- |
-| 视频  | 影片  | Different term |
-| 软件  | 軟體  | Different term |
-| 信息  | 訊息  | Different term |
-| 默认  | 預設  | Different term |
-
 ## Quick Checklist
 
 Before submitting code with new text:
@@ -228,7 +218,6 @@ Before submitting code with new text:
 - [ ] All user-visible text uses `t()` function
 - [ ] New keys added to **every** locale directory in `supportedLanguages`
 - [ ] No hardcoded Chinese/English in JSX
-- [ ] zh-TW reviewed for term differences
 - [ ] `bun run i18n:types` ran first (regenerates `i18n-keys.d.ts`)
 - [ ] `node scripts/check-i18n.js` passed after types regenerated (no errors)
 

@@ -70,7 +70,7 @@ describe('configMigration', () => {
       const configFile: ConfigFile = {
         get: vi.fn((key: string) => {
           if (key === 'language') return Promise.resolve('zh-CN');
-          if (key === 'pet.enabled') return Promise.resolve(true);
+          if (key === 'webui.desktop.port') return Promise.resolve(8080);
           return Promise.reject(new Error('not found'));
         }),
         set: vi.fn(),
@@ -85,7 +85,7 @@ describe('configMigration', () => {
 
       expect(httpRequest).toHaveBeenCalledWith('PUT', '/api/settings/client', {
         language: 'zh-CN',
-        'pet.enabled': true,
+        'webui.desktop.port': 8080,
       });
       expect(configFile.set).not.toHaveBeenCalled();
     });

@@ -201,7 +201,7 @@ const SUB_UNIT_PRECISION_FLOOR = 0.0001;
 
 /**
  * Format an agent-reported cumulative session cost in the app language,
- * e.g. "$0.42" (en-US) or "0,42 $" (de-DE).
+ * e.g. "$0.42" (en-US) or "US$0.42" (zh-CN).
  *
  * Four fraction digits suit an ordinary session cost, but a single cheap turn
  * can bill fractions of a cent, and at that size `maximumFractionDigits: 4`
@@ -221,8 +221,7 @@ export function formatCostAmount(cost: TokenUsageCost, locale?: string): string 
 }
 
 /**
- * Format the context-usage percentage in the app language, e.g. "4.8%" (en-US)
- * or "4,8 %" (fr-FR).
+ * Format the context-usage percentage in the app language, e.g. "4.8%".
  */
 export function formatPercentage(value: number, locale?: string): string {
   return formatNumber(value / 100, locale, {
@@ -235,10 +234,9 @@ export function formatPercentage(value: number, locale?: string): string {
 /**
  * Format a token count as a compact "12.6K" / "1.2M" string.
  *
- * The K/M suffixes stay as-is — `Intl` compact notation is unusable here
- * (de-DE renders 12600 as "12.600", indistinguishable from a grouped integer) —
- * but the decimal separator follows the app language, so the popover does not
- * mix "0,42 $" with "12.6K".
+ * The K/M suffixes stay as-is — `Intl` compact notation is unusable here —
+ * but the decimal separator follows the app language, so the popover never
+ * mixes separators between the cost and the token counts.
  *
  * @param count token count
  * @param locale app language (`i18n.language`)

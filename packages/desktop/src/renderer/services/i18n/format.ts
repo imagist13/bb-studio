@@ -70,7 +70,7 @@ function getDateTimeFormat(locale: SupportedLanguage, options?: Intl.DateTimeFor
 }
 
 /**
- * Format a plain number in the app language, e.g. `12.6` → `12,6` in de-DE.
+ * Format a plain number in the app language.
  */
 export function formatNumber(value: number, language?: string | null, options?: Intl.NumberFormatOptions): string {
   return getNumberFormat(resolveFormatLocale(language), options).format(value);
@@ -131,8 +131,8 @@ export function formatDate(
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB'] as const;
 
 /**
- * Format a byte count as "12.5 MB", with the number in the app language
- * (de-DE renders "12,5 MB"). Binary (1024) units, matching the rest of the app.
+ * Format a byte count as "12.5 MB" in the app language. Binary (1024) units,
+ * matching the rest of the app.
  */
 export function formatByteSize(bytes: number, language?: string | null, maximumFractionDigits = 1): string {
   if (!Number.isFinite(bytes) || bytes <= 0) {

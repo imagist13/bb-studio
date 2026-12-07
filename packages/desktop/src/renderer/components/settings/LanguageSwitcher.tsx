@@ -31,17 +31,6 @@ const LanguageSwitcher: React.FC = () => {
     <div className='flex items-center gap-8px'>
       <BbSelect ref={selectRef} className='w-160px' value={i18n.language} onChange={handleLanguageChange}>
         <BbSelect.Option value='zh-CN'>简体中文</BbSelect.Option>
-        <BbSelect.Option value='zh-TW'>繁體中文</BbSelect.Option>
-        <BbSelect.Option value='ja-JP'>日本語</BbSelect.Option>
-        <BbSelect.Option value='ko-KR'>한국어</BbSelect.Option>
-        <BbSelect.Option value='tr-TR'>Türkçe</BbSelect.Option>
-        <BbSelect.Option value='ru-RU'>Русский</BbSelect.Option>
-        <BbSelect.Option value='uk-UA'>Українська</BbSelect.Option>
-        <BbSelect.Option value='pt-BR'>Português (BR)</BbSelect.Option>
-        <BbSelect.Option value='de-DE'>Deutsch</BbSelect.Option>
-        <BbSelect.Option value='es-ES'>Español</BbSelect.Option>
-        <BbSelect.Option value='fr-FR'>Français</BbSelect.Option>
-        <BbSelect.Option value='fa-IR'>فارسی</BbSelect.Option>
         <BbSelect.Option value='en-US'>English</BbSelect.Option>
       </BbSelect>
     </div>
