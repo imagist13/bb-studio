@@ -52,11 +52,10 @@ function normaliseLegacyAgentId(raw: unknown, agentIdByRuntimeKey: Map<string, s
 
 /**
  * Frozen snapshot of legacy built-in assistant ids that shipped without the
- * historical `builtin-` prefix. This migration still needs them so a
- * user-authored assistant whose id accidentally matches one of these slugs is
- * not imported into the user table and later overwritten by the backend's
- * built-in bootstrap. The prefix check handles the common case; this set is
- * only the guard for those older unprefixed ids.
+ * historical `builtin-` prefix. Keep retired ids here so legacy config rows
+ * remain classified as built-ins instead of being re-imported as user-authored
+ * assistants. The prefix check handles the common case; this set is only the
+ * guard for older unprefixed ids.
  */
 const PRESET_ID_WHITELIST = new Set<string>([
   'word-creator',

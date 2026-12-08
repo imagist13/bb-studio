@@ -77,6 +77,42 @@ describe('buildAssistantEditorBackends', () => {
     ]);
   });
 
+  it('offers DeepSeek Harness as a selectable ACP agent beside Claude and Codex', () => {
+    const agents: ManagedAgent[] = [
+      managedAgent({ id: '2d23ff1c', backend: 'claude', name: 'Claude Code', status: 'online' }),
+      managedAgent({ id: '8e1acf31', backend: 'codex', name: 'Codex CLI', status: 'online' }),
+      managedAgent({
+        id: '5efff482',
+        backend: 'deepseek-harness',
+        name: 'DeepSeek Harness',
+        status: 'online',
+        icon: '/api/assets/logos/ai-major/deepseek-harness.svg',
+      }),
+    ];
+
+    expect(buildAssistantEditorBackends(agents, 'en-US')).toEqual([
+      {
+        id: '2d23ff1c',
+        name: 'Claude Code',
+        runtimeKey: 'claude',
+        modelOptions: [],
+      },
+      {
+        id: '8e1acf31',
+        name: 'Codex CLI',
+        runtimeKey: 'codex',
+        modelOptions: [],
+      },
+      {
+        id: '5efff482',
+        name: 'DeepSeek Harness',
+        runtimeKey: 'deepseek-harness',
+        icon: '/api/assets/logos/ai-major/deepseek-harness.svg',
+        modelOptions: [],
+      },
+    ]);
+  });
+
   it('keeps the current binding visible even when it is known unavailable', () => {
     const agents: ManagedAgent[] = [
       managedAgent({ id: 'agent-claude', backend: 'claude', name: 'Claude Code', status: 'online' }),
