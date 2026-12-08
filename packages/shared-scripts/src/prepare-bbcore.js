@@ -545,21 +545,7 @@ function prepareBbcore(options) {
     console.log(`  Downloaded from GitHub Actions artifact`);
   }
 
-  // 2. Download from GitHub releases.
-  if (!sourcePath && tag) {
-    try {
-      const result = downloadAndExtract(platform, arch, tag);
-      sourcePath = result.binaryPath;
-      tempDir = result.tempDir;
-      sourceType = 'download';
-      sourceDetail = { url: result.url };
-      console.log(`  Downloaded from GitHub releases`);
-    } catch (error) {
-      console.warn(`  Download failed: ${error.message}`);
-    }
-  }
-
-  // 3. Use an explicitly supplied local cache when network download is unavailable.
+  // 2. Prefer an explicitly supplied local binary before attempting the network.
   if (!sourcePath) {
     const localBinary = (process.env.BB_BACKEND_LOCAL_BINARY || '').trim();
     if (localBinary) {
@@ -572,6 +558,20 @@ function prepareBbcore(options) {
       } else {
         console.warn(`  Local bbcore binary not found: ${resolvedLocalBinary}`);
       }
+    }
+  }
+
+  // 3. Download from GitHub releases.
+  if (!sourcePath && tag) {
+    try {
+      const result = downloadAndExtract(platform, arch, tag);
+      sourcePath = result.binaryPath;
+      tempDir = result.tempDir;
+      sourceType = 'download';
+      sourceDetail = { url: result.url };
+      console.log(`  Downloaded from GitHub releases`);
+    } catch (error) {
+      console.warn(`  Download failed: ${error.message}`);
     }
   }
 

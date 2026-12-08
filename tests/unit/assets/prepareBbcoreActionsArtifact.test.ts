@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { chmodSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 
@@ -201,6 +201,44 @@ describe('prepare-bbcore GitHub Actions artifact resolver', () => {
     } finally {
       if (previousPath === undefined) delete process.env.PATH;
       else process.env.PATH = previousPath;
+      rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  posixFakeToolchainIt('prefers an explicit local binary before attempting a release download', () => {
+    const tmp = mkdtempSync(join(tmpdir(), 'bb-local-binary-first-'));
+    const localBinary = join(tmp, 'bbcore');
+    const marker = join(tmp, 'curl-called');
+    writeExecutable(localBinary, '#!/usr/bin/env bash\nexit 0\n');
+    const fakeBin = createFakeToolchain(tmp);
+    writeExecutable(
+      join(fakeBin, 'curl'),
+      `#!/usr/bin/env bash
+touch "$BB_CURL_MARKER"
+exit 1
+`
+    );
+    const previousPath = process.env.PATH;
+    const previousMarker = process.env.BB_CURL_MARKER;
+    process.env.PATH = `${fakeBin}${delimiter}${previousPath || ''}`;
+    process.env.BB_BACKEND_LOCAL_BINARY = localBinary;
+    process.env.BB_CURL_MARKER = marker;
+
+    try {
+      expect(() =>
+        prepareBbcore({
+          projectRoot: join(tmp, 'project'),
+          platform: 'linux',
+          arch: 'x64',
+          version: 'v0.1.46',
+        })
+      ).toThrow(/managed-resources\/manifest\.json/);
+      expect(existsSync(marker)).toBe(false);
+    } finally {
+      if (previousPath === undefined) delete process.env.PATH;
+      else process.env.PATH = previousPath;
+      if (previousMarker === undefined) delete process.env.BB_CURL_MARKER;
+      else process.env.BB_CURL_MARKER = previousMarker;
       rmSync(tmp, { recursive: true, force: true });
     }
   });
