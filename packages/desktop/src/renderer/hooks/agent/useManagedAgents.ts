@@ -41,7 +41,10 @@ export async function refreshManagedAgentCatalogAndAssistants(): Promise<Managed
  * Do not use this anywhere other than `AgentSettings`.
  */
 export const useManagedAgents = (): UseManagedAgentsResult => {
-  const { data, isLoading, isValidating, error } = useSWR<ManagedAgent[]>(MANAGED_AGENTS_SWR_KEY, fetchManagedAgents);
+  const { data, isLoading, isValidating, error } = useSWR<ManagedAgent[]>(MANAGED_AGENTS_SWR_KEY, fetchManagedAgents, {
+    refreshInterval: (latest) =>
+      latest?.some((agent) => agent.enabled && agent.installed && agent.status === 'unchecked') ? 1500 : 0,
+  });
 
   const revalidateManaged = () => mutate<ManagedAgent[]>(MANAGED_AGENTS_SWR_KEY);
 
