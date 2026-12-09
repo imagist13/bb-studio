@@ -43,12 +43,42 @@ describe('useManagedAgents', () => {
     vi.clearAllMocks();
   });
 
-  it('subscribes to the management SWR key with the managed fetcher', () => {
+  it('subscribes to the management SWR key with the managed fetcher and health polling', () => {
     (useSWR as any).mockReturnValue({ data: [], error: null, isLoading: false });
 
     renderHook(() => useManagedAgents());
 
-    expect(useSWR).toHaveBeenCalledWith('agents.managed', fetchManagedAgents);
+    expect(useSWR).toHaveBeenCalledWith('agents.managed', fetchManagedAgents, {
+      refreshInterval: expect.any(Function),
+    });
+
+    const refreshInterval = (useSWR as any).mock.calls[0][2].refreshInterval;
+    expect(
+      refreshInterval([
+        {
+          id: 'checking',
+          name: 'Checking',
+          agent_type: 'acp',
+          agent_source: 'custom',
+          enabled: true,
+          installed: true,
+          status: 'unchecked',
+        },
+      ])
+    ).toBe(1500);
+    expect(
+      refreshInterval([
+        {
+          id: 'online',
+          name: 'Online',
+          agent_type: 'acp',
+          agent_source: 'custom',
+          enabled: true,
+          installed: true,
+          status: 'online',
+        },
+      ])
+    ).toBe(0);
   });
 
   it('exposes the agents returned by SWR', () => {
