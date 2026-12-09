@@ -12,10 +12,32 @@ import { useTranslation } from 'react-i18next';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { vs, vs2015 } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { copyText } from '@/renderer/utils/ui/clipboard';
-import WavedromBlock from './WavedromBlock';
 import { formatCode, getDiffLineStyle } from './markdownUtils';
 
 const MermaidBlock = React.lazy(() => import('./MermaidBlock'));
+const WavedromBlock = React.lazy(() => import('./WavedromBlock'));
+
+const DeferredBlockFallback: React.FC<{ code: string; style?: React.CSSProperties; testId: string }> = ({
+  code,
+  style,
+  testId,
+}) => (
+  <pre
+    dir='ltr'
+    data-testid={testId}
+    style={{
+      margin: 0,
+      padding: '12px',
+      borderRadius: '8px',
+      overflowX: 'auto',
+      background: 'var(--bg-2)',
+      color: 'var(--text-secondary)',
+      ...style,
+    }}
+  >
+    <code>{code}</code>
+  </pre>
+);
 
 const PREVIEW_LINES = 3;
 // code span: font-size 13px, line-height 20px (per ShadowView injection)
@@ -94,23 +116,7 @@ function CodeBlock(props: CodeBlockProps) {
     const source = formatCode(children);
     return (
       <React.Suspense
-        fallback={
-          <pre
-            dir='ltr'
-            data-testid='mermaid-block-loading'
-            style={{
-              margin: 0,
-              padding: '12px',
-              borderRadius: '8px',
-              overflowX: 'auto',
-              background: 'var(--bg-2)',
-              color: 'var(--text-secondary)',
-              ...props.codeStyle,
-            }}
-          >
-            <code>{source}</code>
-          </pre>
-        }
+        fallback={<DeferredBlockFallback code={source} style={props.codeStyle} testId='mermaid-block-loading' />}
       >
         <MermaidBlock code={source} style={props.codeStyle} enablePanZoom={props.diagramPanZoom} />
       </React.Suspense>
@@ -118,7 +124,14 @@ function CodeBlock(props: CodeBlockProps) {
   }
 
   if (language === 'wavedrom' || language === 'wavejson') {
-    return <WavedromBlock code={formatCode(children)} style={props.codeStyle} enablePanZoom={props.diagramPanZoom} />;
+    const source = formatCode(children);
+    return (
+      <React.Suspense
+        fallback={<DeferredBlockFallback code={source} style={props.codeStyle} testId='wavedrom-block-loading' />}
+      >
+        <WavedromBlock code={source} style={props.codeStyle} enablePanZoom={props.diagramPanZoom} />
+      </React.Suspense>
+    );
   }
 
   // Inline code (single line)
