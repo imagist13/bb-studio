@@ -293,9 +293,7 @@ export default defineConfig(({ mode }) => {
                 id.includes('/@monaco-editor/') ||
                 id.includes('/codemirror/') ||
                 id.includes('/@codemirror/') ||
-                id.includes('/katex/') ||
-                // WaveDrom timing diagrams (markdown code blocks, CJS)
-                id.includes('/wavedrom/')
+                id.includes('/katex/')
               )
                 return 'vendor';
               if (id.includes('/@icon-park/')) return 'vendor-icons';
