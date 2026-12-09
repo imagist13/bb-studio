@@ -12,9 +12,10 @@ import { useTranslation } from 'react-i18next';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { vs, vs2015 } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 import { copyText } from '@/renderer/utils/ui/clipboard';
-import MermaidBlock from './MermaidBlock';
 import WavedromBlock from './WavedromBlock';
 import { formatCode, getDiffLineStyle } from './markdownUtils';
+
+const MermaidBlock = React.lazy(() => import('./MermaidBlock'));
 
 const PREVIEW_LINES = 3;
 // code span: font-size 13px, line-height 20px (per ShadowView injection)
@@ -90,7 +91,30 @@ function CodeBlock(props: CodeBlockProps) {
   }
 
   if (language === 'mermaid') {
-    return <MermaidBlock code={formatCode(children)} style={props.codeStyle} enablePanZoom={props.diagramPanZoom} />;
+    const source = formatCode(children);
+    return (
+      <React.Suspense
+        fallback={
+          <pre
+            dir='ltr'
+            data-testid='mermaid-block-loading'
+            style={{
+              margin: 0,
+              padding: '12px',
+              borderRadius: '8px',
+              overflowX: 'auto',
+              background: 'var(--bg-2)',
+              color: 'var(--text-secondary)',
+              ...props.codeStyle,
+            }}
+          >
+            <code>{source}</code>
+          </pre>
+        }
+      >
+        <MermaidBlock code={source} style={props.codeStyle} enablePanZoom={props.diagramPanZoom} />
+      </React.Suspense>
+    );
   }
 
   if (language === 'wavedrom' || language === 'wavejson') {
