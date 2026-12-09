@@ -23,6 +23,7 @@
     "webui:prod:remote": "cross-env NODE_ENV=production tsx scripts/webui.ts --remote",
     "resetpass": "tsx scripts/resetpass.ts",
     "package": "electron-vite build --config packages/desktop/electron.vite.config.ts",
+    "build:local": "node scripts/build-local.js",
     "make": "electron-vite build --config packages/desktop/electron.vite.config.ts",
     "dist": "node scripts/build-with-builder.js",
     "dist:mac": "node scripts/build-with-builder.js auto --mac",
