@@ -74,14 +74,6 @@ function MermaidBlock({ code, style, showOpenInPanelButton = true, enablePanZoom
   } | null>(null);
   const [isPanning, setIsPanning] = useState(false);
 
-  // Reset the view whenever a fresh diagram renders so a re-render never leaves the
-  // user staring at an off-screen, zoomed-in fragment of the previous diagram.
-  // A re-render also replaces the overlay content, so close it as well.
-  useEffect(() => {
-    setTransform({ scale: 1, x: 0, y: 0 });
-    setIsZoomOpen(false);
-  }, [svg]);
-
   const zoomBy = (delta: number) =>
     setTransform((prev) => ({
       ...prev,
@@ -160,6 +152,8 @@ function MermaidBlock({ code, style, showOpenInPanelButton = true, enablePanZoom
     const source = debouncedCode.trim();
 
     if (!source) {
+      setTransform({ scale: 1, x: 0, y: 0 });
+      setIsZoomOpen(false);
       setSvg(null);
       setIsRendering(false);
       setViewMode('source');
@@ -168,6 +162,10 @@ function MermaidBlock({ code, style, showOpenInPanelButton = true, enablePanZoom
       };
     }
 
+    // Reset before rendering the next diagram so an in-flight render cannot
+    // overwrite zoom or pan changes made after the new SVG is displayed.
+    setTransform({ scale: 1, x: 0, y: 0 });
+    setIsZoomOpen(false);
     setSvg(null);
     setIsRendering(true);
 
