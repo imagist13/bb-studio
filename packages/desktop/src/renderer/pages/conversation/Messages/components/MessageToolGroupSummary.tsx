@@ -1,7 +1,7 @@
 import type { BadgeProps } from '@arco-design/web-react';
-import { Badge, Button, Message, Spin, Tooltip } from '@arco-design/web-react';
+import { Badge, Button, Message, Tooltip } from '@arco-design/web-react';
 import { IconDown, IconRight } from '@arco-design/web-react/icon';
-import { Checklist, Download, Right } from '@icon-park/react';
+import { Download, Right } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ipcBridge } from '@/common';
@@ -9,6 +9,7 @@ import { getAcpImageFileName } from '@/common/chat/acpToolCallOutput';
 import type { NormalizedToolCall, NormalizedToolStatus, ToolMessage } from '@/common/chat/normalizeToolCall';
 import { normalizeToolMessages, hasRunningToolMessages } from '@/common/chat/normalizeToolCall';
 import LocalImageView from '@/renderer/components/media/LocalImageView';
+import ThinkingOrb, { type ThinkingOrbState } from '@/renderer/components/ThinkingOrb';
 import { downloadFileFromPath } from '@/renderer/utils/file/download';
 import './MessageToolGroupSummary.css';
 
@@ -149,12 +150,18 @@ const MessageToolGroupSummary: React.FC<{ messages: ToolMessage[] }> = ({ messag
   }, [hasRunning]);
 
   const tools = useMemo(() => normalizeToolMessages(messages), [messages]);
+  const orbState = useMemo<ThinkingOrbState>(() => {
+    if (tools.some((tool) => tool.status === 'running')) return 'searching';
+    if (tools.some((tool) => tool.status === 'error')) return 'error';
+    if (tools.length > 0 && tools.every((tool) => tool.status === 'completed')) return 'done';
+    return 'idle';
+  }, [tools]);
 
   return (
     <div className='tool-group-summary'>
       <div className='tool-group-summary__header' onClick={() => setShowMore(!showMore)}>
         <span className='tool-group-summary__icon'>
-          {hasRunning ? <Spin size={12} /> : <Checklist theme='outline' size='14' />}
+          <ThinkingOrb state={orbState} />
         </span>
         <span className='tool-group-summary__label'>View Steps {tools.length > 0 ? `· ${tools.length}` : ''}</span>
         <span className={`tool-group-summary__arrow${showMore ? ' tool-group-summary__arrow--open' : ''}`}>

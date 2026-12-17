@@ -44,6 +44,7 @@ vi.mock('@arco-design/web-react', async () => {
 
 describe('MessageToolGroupSummary ACP image output', () => {
   beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
     mockDownloadFileFromPath.mockReset();
     mockDownloadFileFromPath.mockResolvedValue(undefined);
     mockMessageSuccess.mockClear();
