@@ -31,13 +31,26 @@ function createThinkingMessage(createdAt: number): IMessageThinking {
   };
 }
 
+function createDoneThinkingMessage(): IMessageThinking {
+  return {
+    ...createThinkingMessage(Date.now()),
+    content: {
+      content: 'finished',
+      status: 'done',
+      duration: 1200,
+    },
+  };
+}
+
 describe('MessageThinking', () => {
   beforeEach(() => {
     vi.useFakeTimers();
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('preserves elapsed time when the component remounts for an active thinking message', () => {
@@ -54,5 +67,15 @@ describe('MessageThinking', () => {
     render(<MessageThinking message={createThinkingMessage(createdAt)} />);
 
     expect(screen.getByText('Thinking... · 7s')).toBeInTheDocument();
+  });
+
+  it('keeps the orb mounted across thinking and completed states', () => {
+    const { container, rerender } = render(<MessageThinking message={createThinkingMessage(Date.now())} />);
+
+    expect(container.querySelector('canvas[aria-hidden="true"]')).toBeInTheDocument();
+
+    rerender(<MessageThinking message={createDoneThinkingMessage()} />);
+
+    expect(container.querySelector('canvas[aria-hidden="true"]')).toBeInTheDocument();
   });
 });

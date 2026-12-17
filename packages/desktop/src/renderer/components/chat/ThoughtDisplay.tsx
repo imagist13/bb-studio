@@ -4,9 +4,10 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { Tag, Spin, Button } from '@arco-design/web-react';
+import { Tag, Button } from '@arco-design/web-react';
 import React, { useMemo, useEffect, useState, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import ThinkingOrb from '@/renderer/components/ThinkingOrb';
 
 export interface ThoughtData {
   subject: string;
@@ -18,6 +19,8 @@ type ThoughtDisplayProps = {
   style?: 'default' | 'compact';
   running?: boolean;
   statusText?: string;
+  /** Overrides the default spinner while the assistant is running. */
+  indicator?: React.ReactNode;
   onStop?: () => void;
   // Directed per-member attach retry, shown next to a runtime-failed status text.
   onRetryStart?: () => void;
@@ -32,6 +35,7 @@ const ThoughtDisplay: React.FC<ThoughtDisplayProps> = ({
   style = 'default',
   running = false,
   statusText,
+  indicator,
   onStop: _onStop,
   onRetryStart,
   startedAtMs,
@@ -139,7 +143,7 @@ const ThoughtDisplay: React.FC<ThoughtDisplayProps> = ({
         className='relative z-1 mb--20px pb-30px px-10px py-10px rd-t-20px text-14px lh-20px text-t-primary flex items-center gap-8px'
         style={containerStyle}
       >
-        {running && <Spin size={14} />}
+        {running && (indicator ?? <ThinkingOrb state='thinking' />)}
         {/* Left block fills the row and truncates long text (tooltip shows the
             full message); the retry button stays pinned on the right and never
             shrinks, so a long/localized status can't push it out of a narrow
@@ -166,7 +170,7 @@ const ThoughtDisplay: React.FC<ThoughtDisplayProps> = ({
       style={containerStyle}
     >
       <div className='flex items-center gap-8px'>
-        {running && <Spin size={14} />}
+        {running && (indicator ?? <ThinkingOrb state='thinking' />)}
         <Tag color='arcoblue' size='small'>
           {thought?.subject}
         </Tag>

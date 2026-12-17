@@ -3,7 +3,6 @@ import { act, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@arco-design/web-react', () => ({
-  Spin: () => <span data-testid='spinner' />,
   Tag: ({ children }: { children: React.ReactNode }) => <span>{children}</span>,
   Button: ({
     children,
@@ -20,6 +19,10 @@ vi.mock('@arco-design/web-react', () => ({
   ),
 }));
 
+vi.mock('@/renderer/components/ThinkingOrb', () => ({
+  default: ({ state }: { state?: string }) => <span data-testid='thinking-orb' data-state={state} />,
+}));
+
 vi.mock('@/renderer/hooks/context/ThemeContext', () => ({
   useThemeContext: () => ({ theme: 'light' }),
 }));
@@ -33,18 +36,25 @@ import ThoughtDisplay from '@/renderer/components/chat/ThoughtDisplay';
 const FIXED_NOW = 1_700_000_000_000;
 
 describe('ThoughtDisplay status text', () => {
-  it('renders custom status text with a spinner while running', () => {
+  it('renders custom status text with the orb while running', () => {
     render(<ThoughtDisplay running statusText='Processing… 2 queued' />);
 
     expect(screen.getByText('Processing… 2 queued')).toBeInTheDocument();
-    expect(screen.getByTestId('spinner')).toBeInTheDocument();
+    expect(screen.getByTestId('thinking-orb')).toHaveAttribute('data-state', 'thinking');
   });
 
-  it('renders custom status text without a spinner while waiting', () => {
+  it('uses a supplied indicator instead of the default orb while running', () => {
+    render(<ThoughtDisplay running statusText='Processing…' indicator={<span data-testid='custom-indicator' />} />);
+
+    expect(screen.getByTestId('custom-indicator')).toBeInTheDocument();
+    expect(screen.queryByTestId('thinking-orb')).not.toBeInTheDocument();
+  });
+
+  it('renders custom status text without an indicator while waiting', () => {
     render(<ThoughtDisplay statusText='Waiting for this assistant to start…' />);
 
     expect(screen.getByText('Waiting for this assistant to start…')).toBeInTheDocument();
-    expect(screen.queryByTestId('spinner')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('thinking-orb')).not.toBeInTheDocument();
   });
 });
 
@@ -132,7 +142,7 @@ describe('ThoughtDisplay elapsed timer', () => {
     render(<ThoughtDisplay running externalElapsedSource startedAtMs={null} statusText='Processing… 2 queued' />);
 
     expect(screen.getByText('Processing… 2 queued')).toBeInTheDocument();
-    expect(screen.getByTestId('spinner')).toBeInTheDocument();
+    expect(screen.getByTestId('thinking-orb')).toBeInTheDocument();
     // No elapsed number is shown while the timestamp is invalid.
     expect(screen.queryByText(/\ds\)/)).not.toBeInTheDocument();
     expect(screen.queryByText(/\d+s/)).not.toBeInTheDocument();

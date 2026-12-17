@@ -1,6 +1,6 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ipcBridge } from '@/common';
 import type { TMessage } from '@/common/chat/chatLib';
 import type { ToolMessage } from '@/common/chat/normalizeToolCall';
@@ -17,6 +17,10 @@ vi.mock('@/common', () => ({
 }));
 
 describe('MessageToolGroupSummary', () => {
+  beforeEach(() => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null);
+  });
+
   it('loads full tool content when expanding a compact history item', async () => {
     const invoke = vi.mocked(ipcBridge.database.getConversationMessage.invoke);
     invoke.mockResolvedValue({
@@ -74,5 +78,31 @@ describe('MessageToolGroupSummary', () => {
       });
     });
     expect(await screen.findByText('full output')).toBeInTheDocument();
+  });
+
+  it('keeps the orb mounted across running and completed tool states', () => {
+    const createMessage = (status: string): ToolMessage =>
+      ({
+        id: 'message-1',
+        conversation_id: 'conversation-1',
+        type: 'acp_tool_call',
+        content: {
+          update: {
+            session_update: 'tool_call',
+            tool_call_id: 'tool-1',
+            status,
+            title: 'rg',
+            kind: 'search',
+          },
+        },
+      }) as unknown as ToolMessage;
+
+    const { container, rerender } = render(<MessageToolGroupSummary messages={[createMessage('in_progress')]} />);
+
+    expect(container.querySelector('canvas[aria-hidden="true"]')).toBeInTheDocument();
+
+    rerender(<MessageToolGroupSummary messages={[createMessage('completed')]} />);
+
+    expect(container.querySelector('canvas[aria-hidden="true"]')).toBeInTheDocument();
   });
 });

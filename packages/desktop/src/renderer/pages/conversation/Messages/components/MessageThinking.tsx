@@ -5,10 +5,10 @@
  */
 
 import type { IMessageThinking } from '@/common/chat/chatLib';
-import { Spin } from '@arco-design/web-react';
-import { Brain, Right } from '@icon-park/react';
+import { Right } from '@icon-park/react';
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import ThinkingOrb from '@/renderer/components/ThinkingOrb';
 import styles from './MessageThinking.module.css';
 
 const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) => {
@@ -80,7 +80,9 @@ const MessageThinking: React.FC<{ message: IMessageThinking }> = ({ message }) =
   return (
     <div className={styles.container}>
       <div className={styles.header} onClick={() => setExpanded((v) => !v)}>
-        <span className={styles.headerIcon}>{!isDone ? <Spin size={12} /> : <Brain theme='outline' size='14' />}</span>
+        <span className={styles.headerIcon}>
+          <ThinkingOrb state={isDone ? 'done' : 'thinking'} />
+        </span>
         <span className={styles.summary}>{summaryText}</span>
         <span className={`${styles.arrow} ${expanded ? styles.arrowExpanded : ''}`}>
           <Right theme='outline' size='12' />
