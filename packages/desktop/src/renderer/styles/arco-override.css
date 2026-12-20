@@ -71,6 +71,15 @@
   --bb-overlay-text: #1d2129;
   --bb-overlay-border: #e5e6eb;
   --bb-overlay-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  /* Shared press rhythm: descend quickly, then return with a slightly softer
+     ease so controls feel pushed rather than merely toggled. */
+  --bb-press-down-duration: 72ms;
+  --bb-press-release-duration: 150ms;
+  --bb-press-down-ease: cubic-bezier(0.2, 0, 0, 1);
+  --bb-press-release-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --bb-press-scale: 0.975;
+  --bb-press-translate-y: 1px;
+  --bb-press-row-translate-y: 1px;
 }
 
 html[data-theme='dark'],
@@ -79,6 +88,103 @@ body[arco-theme='dark'] {
   --bb-overlay-text: #f2f3f5;
   --bb-overlay-border: #333333;
   --bb-overlay-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Tactile press feedback is a global baseline, not a per-page treatment.
+ * Transform composes with existing shadows, colors, hover lifts, and inline
+ * positioning without changing layout. The down transition is intentionally
+ * shorter than the release so a click lands immediately and settles softly. */
+:where(
+  button:not(:disabled, [aria-disabled='true'], [aria-busy='true']),
+  [role='button']:not([aria-disabled='true'], [aria-busy='true']),
+  [role='tab']:not([aria-disabled='true'])
+) {
+  transform-origin: center;
+}
+
+:where(
+  button:not(
+    :disabled,
+    [aria-disabled='true'],
+    [aria-busy='true'],
+    .arco-btn,
+    [class*='transition'],
+    [class*='duration-']
+  ),
+  [role='button']:not([aria-disabled='true'], [aria-busy='true'], [class*='transition'], [class*='duration-']),
+  [role='tab']:not([aria-disabled='true'], [class*='transition'], [class*='duration-'])
+) {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--bb-press-release-duration);
+  transition-timing-function: var(--bb-press-release-ease);
+}
+
+/* Arco's base button transition is `all 100ms` and its active state disables
+ * transitions completely. Replace only the safe defaults; page-specific
+ * transitions and controls that opt into custom motion keep their own rules. */
+.arco-btn:where(:not(.arco-btn-disabled, .arco-btn-loading, [class*='transition'], [class*='duration-'])) {
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--bb-press-release-duration);
+  transition-timing-function: var(--bb-press-release-ease);
+}
+
+:is(
+  .arco-tabs-header-title,
+  .arco-menu-item,
+  .arco-dropdown-menu-item,
+  .arco-select-option,
+  .arco-cascader-option,
+  .arco-tree-node
+) {
+  transform-origin: center;
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--bb-press-release-duration);
+  transition-timing-function: var(--bb-press-release-ease);
+}
+
+:where(
+  button:not(:disabled, [aria-disabled='true'], [aria-busy='true']),
+  [role='button']:not([aria-disabled='true'], [aria-busy='true']),
+  [role='tab']:not([aria-disabled='true'])
+):active {
+  transform: translateY(var(--bb-press-translate-y)) scale(var(--bb-press-scale));
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--bb-press-down-duration);
+  transition-timing-function: var(--bb-press-down-ease);
+}
+
+.arco-btn:not(.arco-btn-disabled, .arco-btn-loading):active {
+  transform: translateY(var(--bb-press-translate-y)) scale(var(--bb-press-scale));
+  transition-property: transform, background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--bb-press-down-duration);
+  transition-timing-function: var(--bb-press-down-ease);
+}
+
+/* Full-width rows should settle vertically without scaling their text inward. */
+:is(
+    [role='menuitem'],
+    [role='option'],
+    [role='treeitem'],
+    .arco-tabs-header-title,
+    .arco-menu-item,
+    .arco-dropdown-menu-item,
+    .arco-select-option,
+    .arco-cascader-option,
+    .arco-tree-node
+  ):not([aria-disabled='true']):active {
+  transform: translateY(var(--bb-press-row-translate-y));
+  transition-duration: var(--bb-press-down-duration);
+  transition-timing-function: var(--bb-press-down-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bb-press-scale: 1;
+    --bb-press-translate-y: 0px;
+    --bb-press-row-translate-y: 0px;
+    --bb-press-down-duration: 0.01ms;
+    --bb-press-release-duration: 0.01ms;
+  }
 }
 
 /* Arco's arco.css puts 'Inter' first in font-family, which causes very thin
