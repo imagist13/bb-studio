@@ -16,8 +16,7 @@ const COPY: Record<string, string> = {
     "BBCore is starting up, please wait. If it doesn't respond after a while, you can quit and reopen the app.",
   'common.backendStartup.exited.title': "Startup didn't complete",
   'common.backendStartup.exited.description':
-    'BBCore could not finish starting and has exited. Please restart the app; if this keeps happening, please send diagnostics.',
-  'common.backendStartup.exited.sendDiagnostics': 'Send diagnostics',
+    'BBCore could not finish starting and has exited. Please restart the app.',
   'common.backendStartup.incompleteInstallation.description':
     'Your installation is missing required local resources. Please download and reinstall the latest BBUI; if it persists after reinstalling, check whether antivirus quarantined BBCore.',
 };
@@ -29,18 +28,11 @@ vi.mock('react-i18next', () => ({
   }),
 }));
 
-// Keep the installation-integrity module importable in jsdom without a real
-// feedback pipeline.
-vi.mock('@/renderer/services/feedback/submitFeedbackReport', () => ({
-  submitFeedbackReport: vi.fn().mockResolvedValue(undefined),
-}));
-
 const FORBIDDEN_PHRASES = ['missing required local resources', 'reinstall', 'antivirus', 'quarantine'];
 
 import BackendStartingView from '@/renderer/components/layout/BackendStartingView';
 import {
   getBackendStartupInstallationDescription,
-  getInstallationIntegrityDiagnosticsSentText,
   getInstallationIntegrityModalActions,
   getInstallationIntegrityTitle,
 } from '@/renderer/components/layout/InstallationIntegrityDialog';
@@ -68,12 +60,10 @@ describe('AC-4: BackendStartingView (pending-slow, process alive)', () => {
 });
 
 describe('AC-5: backend_exited honest-failure wiring', () => {
-  it('uses the exited title and keeps a report action but no download action', () => {
+  it('uses the exited title without report or download actions', () => {
     expect(getInstallationIntegrityTitle(echoT, 'backend_exited')).toBe('common.backendStartup.exited.title');
 
-    const actions = getInstallationIntegrityModalActions(echoT, { diagnosticsKind: 'backend_exited' });
-    expect(actions.reportText).toBe('common.backendStartup.exited.sendDiagnostics');
-    // No download / reinstall button for a process that was proven to exist.
+    const actions = getInstallationIntegrityModalActions(echoT, { dialogKind: 'backend_exited' });
     expect(actions.downloadText).toBeUndefined();
     expect(actions.recoverText).toBeUndefined();
   });
@@ -84,7 +74,7 @@ describe('AC-5: backend_exited honest-failure wiring', () => {
     );
     expect(description).toBe('common.backendStartup.incompleteInstallation.description');
 
-    const actions = getInstallationIntegrityModalActions(echoT, { diagnosticsKind: 'incomplete_installation' });
+    const actions = getInstallationIntegrityModalActions(echoT, { dialogKind: 'incomplete_installation' });
     expect(actions.downloadText).toBe('common.backendStartup.incompleteInstallation.downloadLatest');
   });
 });
@@ -92,28 +82,20 @@ describe('AC-5: backend_exited honest-failure wiring', () => {
 // Sentry 136646113 — dedicated port-report-timeout kind plus the neutralized
 // startup_failed fallback kind. Neither may expose the download/reinstall path.
 describe('port_report_timeout and startup_failed dialog wiring (Sentry 136646113)', () => {
-  it('uses the port-report-timeout copy with a report action but no download action', () => {
+  it('uses the port-report-timeout copy without download or recovery actions', () => {
     expect(getInstallationIntegrityTitle(echoT, 'port_report_timeout')).toBe(
       'common.backendStartup.portReportTimeout.title'
     );
-    expect(getInstallationIntegrityDiagnosticsSentText(echoT, 'port_report_timeout')).toBe(
-      'common.backendStartup.portReportTimeout.diagnosticsSent'
-    );
 
-    const actions = getInstallationIntegrityModalActions(echoT, { diagnosticsKind: 'port_report_timeout' });
-    expect(actions.reportText).toBe('common.backendStartup.portReportTimeout.sendDiagnostics');
+    const actions = getInstallationIntegrityModalActions(echoT, { dialogKind: 'port_report_timeout' });
     expect(actions.downloadText).toBeUndefined();
     expect(actions.recoverText).toBeUndefined();
   });
 
-  it('uses the neutral startup-failed copy for the fallback kind, with no download action', () => {
+  it('uses the neutral startup-failed copy for the fallback kind without download or recovery actions', () => {
     expect(getInstallationIntegrityTitle(echoT, 'startup_failed')).toBe('common.backendStartup.startupFailed.title');
-    expect(getInstallationIntegrityDiagnosticsSentText(echoT, 'startup_failed')).toBe(
-      'common.backendStartup.startupFailed.diagnosticsSent'
-    );
 
-    const actions = getInstallationIntegrityModalActions(echoT, { diagnosticsKind: 'startup_failed' });
-    expect(actions.reportText).toBe('common.backendStartup.startupFailed.sendDiagnostics');
+    const actions = getInstallationIntegrityModalActions(echoT, { dialogKind: 'startup_failed' });
     expect(actions.downloadText).toBeUndefined();
     expect(actions.recoverText).toBeUndefined();
   });
@@ -123,7 +105,7 @@ describe('port_report_timeout and startup_failed dialog wiring (Sentry 136646113
       'common.backendStartup.incompleteInstallation.title'
     );
 
-    const actions = getInstallationIntegrityModalActions(echoT, { diagnosticsKind: 'incomplete_installation' });
+    const actions = getInstallationIntegrityModalActions(echoT, { dialogKind: 'incomplete_installation' });
     expect(actions.downloadText).toBe('common.backendStartup.incompleteInstallation.downloadLatest');
   });
 });

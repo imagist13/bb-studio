@@ -12,9 +12,6 @@
     "clearWorkspace": "Remove project",
     "openFolder": "Open Folder",
     "none": "None",
-    "quickActionsTitle": "What can BBUI do?",
-    "quickActionFeedback": "Report Issue",
-    "quickActionStar": "Like us? Give us a star!",
     "skillsMarket": "BBUI Skills Market",
     "skillsMarketDesc": "Search and activate community Skills on demand. Configure once, available for all agents.",
     "skillsMarketDetails": "View More >>"
@@ -138,8 +135,7 @@
       "check_provider_billing": "Check the model provider balance, credits, or quota.",
       "check_provider_base_url": "Check the model provider Base URL, API path, proxy, and API compatibility.",
       "change_model": "Choose a model that is available for the current account and supports this request.",
-      "reduce_context": "Reduce the message content, referenced files, or context size, then retry.",
-      "send_feedback": "Send feedback with logs so the team can investigate."
+      "reduce_context": "Reduce the message content, referenced files, or context size, then retry."
     },
     "ownership": {
       "bb": "App",

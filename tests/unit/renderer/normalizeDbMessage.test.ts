@@ -54,7 +54,6 @@ describe('normalizeDbMessage', () => {
           ownership: 'unknown_upstream',
           detail: 'ACP init failed: config file is invalid',
           retryable: true,
-          feedback_recommended: true,
           resolution: {
             kind: 'start_new_session',
             target: 'new_conversation',
@@ -69,7 +68,6 @@ describe('normalizeDbMessage', () => {
       ownership: 'unknown_upstream',
       detail: 'ACP init failed: config file is invalid',
       retryable: true,
-      feedback_recommended: true,
       resolution: {
         kind: 'start_new_session',
         target: 'new_conversation',
@@ -101,7 +99,6 @@ describe('normalizeDbMessage', () => {
         ownership: 'unknown_upstream',
         detail: 'Bad gateway: ACP init failed: config file is invalid',
         retryable: true,
-        feedback_recommended: true,
       },
     });
   });
@@ -127,7 +124,6 @@ describe('normalizeDbMessage', () => {
           ownership: 'unknown_upstream',
           detail: '/Users/zhoukai/Documents/Archive . Make sure the workspace path exists and is accessible.',
           retryable: true,
-          feedback_recommended: true,
         },
       }),
     } as unknown as IMessageTips) as IMessageTips;
@@ -139,7 +135,6 @@ describe('normalizeDbMessage', () => {
       detail: '/Users/zhoukai/Documents/Archive . Make sure the workspace path exists and is accessible.',
       workspacePath: '/Users/zhoukai/Documents/Archive ',
       retryable: false,
-      feedback_recommended: false,
     });
   });
 

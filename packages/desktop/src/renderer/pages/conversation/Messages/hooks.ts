@@ -558,7 +558,6 @@ const normalizePersistedWorkspaceRuntimeError = (
     detail,
     workspacePath,
     retryable: false,
-    feedback_recommended: false,
   };
 };
 
@@ -593,7 +592,6 @@ const classifyPersistedSendFailure = (
       ownership: 'bb',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -608,7 +606,6 @@ const classifyPersistedSendFailure = (
       ownership: 'bb',
       detail: message,
       retryable: false,
-      feedback_recommended: false,
     };
   }
 
@@ -619,7 +616,6 @@ const classifyPersistedSendFailure = (
       ownership: 'unknown_upstream',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -630,7 +626,6 @@ const classifyPersistedSendFailure = (
       ownership: 'bb',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -647,7 +642,6 @@ const classifyPersistedSendFailure = (
       ownership: 'user_llm_provider',
       detail: message,
       retryable: false,
-      feedback_recommended: false,
     };
   }
   if (persistedCode === 'UNKNOWN_UPSTREAM_ERROR') {
@@ -657,7 +651,6 @@ const classifyPersistedSendFailure = (
       ownership: 'unknown_upstream',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -668,7 +661,6 @@ const classifyPersistedSendFailure = (
       ownership: 'bb',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 

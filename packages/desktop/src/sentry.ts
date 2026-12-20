@@ -100,12 +100,8 @@ function isBackendStartupFailureEvent(event: { tags?: Record<string, unknown> })
   return event.tags?.['bb.failure'] === 'backend_startup';
 }
 
-function isUserFeedbackEvent(event: { tags?: Record<string, unknown> }): boolean {
-  return event.tags?.type === 'user-feedback' || event.tags?.['bb.installation_integrity.user_report'] === 'true';
-}
-
 function isBackendStartupSecondaryEvent(event: { tags?: Record<string, unknown> }, haystacks: string[]): boolean {
-  if (isBackendStartupFailureEvent(event) || isUserFeedbackEvent(event)) {
+  if (isBackendStartupFailureEvent(event)) {
     return false;
   }
   return (
@@ -139,8 +135,8 @@ export function initSentry(): void {
 
 /**
  * Attach the persistent anonymous installation id to the active Sentry scope
- * so every subsequent event (crashes, feedback, startup log report) carries
- * a stable device identifier.
+ * so every subsequent event (crashes and startup failures) carries a stable
+ * device identifier.
  */
 export function setSentryDeviceId(): void {
   const id = getOrCreateAnalyticsId();
