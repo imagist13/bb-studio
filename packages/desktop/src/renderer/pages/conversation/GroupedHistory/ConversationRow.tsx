@@ -6,6 +6,7 @@
 
 import { useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 import FlexFullContainer from '@/renderer/components/layout/FlexFullContainer';
 import { usePresetAssistantInfo } from '@/renderer/hooks/agent/usePresetAssistantInfo';
 import { CronJobIndicator } from '@/renderer/pages/cron';
@@ -91,6 +92,9 @@ const ConversationRow: React.FC<ConversationRowProps> = (props) => {
     const composedClass = classNames(pinnedHoverFade);
 
     const leadingMark = resolveConversationLeadingMark(conversation, assistantInfo, logos);
+    if (leadingMark.kind === 'bot') {
+      return <BotAvatarVisual type={leadingMark.value} size={22} paused />;
+    }
     if (leadingMark.kind === 'emoji') {
       return (
         <span className={classNames('text-16px leading-none flex-shrink-0', composedClass)}>{leadingMark.value}</span>

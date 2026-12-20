@@ -10,6 +10,8 @@ import {
 import type { AgentModeOption } from '@/renderer/utils/model/agentTypes';
 import { useAgentLogos, resolveAgentAvatar } from '@/renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
+import { resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
 import type { AvailableBackend } from './types';
 import { filterAssistantEditorBackends } from './assistantUtils';
 import { BbInlineSearchInput } from '@/renderer/components/base';
@@ -79,9 +81,13 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
       <Avatar
         size={20}
         shape='square'
-        style={{ backgroundColor: avatar.kind === 'image' ? 'transparent' : 'var(--color-fill-2)' }}
+        style={{
+          backgroundColor: avatar.kind === 'image' || avatar.kind === 'bot' ? 'transparent' : 'var(--color-fill-2)',
+        }}
       >
-        {avatar.kind === 'image' ? (
+        {avatar.kind === 'bot' ? (
+          <BotAvatarVisual type={avatar.value} size={18} />
+        ) : avatar.kind === 'image' ? (
           <ThemedLogo
             src={avatar.value}
             alt={option.name}
@@ -331,6 +337,11 @@ const AssistantEditorSections: React.FC<AssistantEditorSectionsProps> = ({ edito
           style={{ display: 'block' }}
         />
       );
+    }
+
+    const resolvedAvatar = resolveAssistantAvatar(editAvatar);
+    if (resolvedAvatar.kind === 'bot') {
+      return <BotAvatarVisual type={resolvedAvatar.value} size={38} />;
     }
 
     if (editAvatar) {

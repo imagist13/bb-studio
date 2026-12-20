@@ -18,6 +18,7 @@ import useSWR from 'swr';
 import SettingsPageHeader from '../components/SettingsPageHeader';
 import SettingsPageWrapper from '../components/SettingsPageWrapper';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 
 const ARCHIVED_SWR_KEY = 'sidebar-archived';
 
@@ -117,6 +118,9 @@ const ArchivedSettings: React.FC = () => {
 
     const renderConversationIcon = (item: Extract<SidebarItem, { type: 'conversation' }>): React.ReactElement => {
       const leadingMark = resolveConversationLeadingMark(item.conversation, undefined, logos);
+      if (leadingMark.kind === 'bot') {
+        return <BotAvatarVisual type={leadingMark.value} size={22} paused />;
+      }
       if (leadingMark.kind === 'emoji') {
         return <span className='text-16px leading-none flex-shrink-0'>{leadingMark.value}</span>;
       }

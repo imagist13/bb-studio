@@ -10,6 +10,8 @@ import { Robot } from '@icon-park/react';
 import React, { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ThemedLogo from './ThemedLogo';
+import { BotAvatarVisual } from './BotAvatarGallery';
+import { parseBotAvatarValue } from '@/renderer/utils/model/assistantAvatar';
 
 export type AgentBadgeProps = {
   /** Agent backend type */
@@ -32,6 +34,10 @@ export const AgentLogoIcon: React.FC<
 > = ({ backend, agentLogo, agentLogoIsEmoji, agentLogoIsFallback, agent_name }) => {
   const logos = useAgentLogos();
   const logoContent = (() => {
+    const botAvatarType = parseBotAvatarValue(agentLogo);
+    if (botAvatarType) {
+      return <BotAvatarVisual type={botAvatarType} size={20} />;
+    }
     if (agentLogoIsFallback) {
       return <Robot theme='outline' size={16} fill={iconColors.primary} />;
     }

@@ -7,15 +7,27 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 3px 5px;
+  margin-inline-start: -5px;
+  border-radius: 6px;
   font-size: 13px;
+  font-weight: 500;
   color: var(--aou-6);
   cursor: pointer;
   user-select: none;
   line-height: 1;
+  transition:
+    background-color 160ms ease,
+    color 160ms ease;
 }
 
 .header:hover {
+  background: color-mix(in srgb, var(--aou-1) 64%, transparent);
   color: var(--aou-7);
+}
+
+.header:active {
+  background: color-mix(in srgb, var(--aou-2) 64%, transparent);
 }
 
 .headerIcon {
@@ -26,6 +38,7 @@
   width: 14px;
   height: 14px;
   color: var(--aou-5);
+  transition: color 160ms ease;
 }
 
 .header:hover .headerIcon {
@@ -35,9 +48,16 @@
 .arrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   flex-shrink: 0;
   color: var(--aou-4);
-  transition: transform 0.2s ease;
+  transition:
+    color 160ms ease,
+    transform 180ms ease;
+}
+
+.header:hover .arrow {
+  color: var(--aou-5);
 }
 
 .arrowExpanded {
@@ -45,21 +65,20 @@
 }
 
 .body {
-  color: #86909c;
+  box-sizing: border-box;
+  max-width: 880px;
+  padding: 3px 12px 4px 14px;
+  margin-top: 7px;
+  margin-inline-start: 12px;
+  border-inline-start: 1px solid color-mix(in srgb, var(--aou-3) 88%, transparent);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--aou-1) 46%, transparent) 0%, transparent 88%);
+  color: var(--aou-7);
   font-size: 13px;
-  line-height: 1.7;
-  padding: 10px 14px;
-  margin-top: 6px;
-  margin-inline-start: 20px;
-  background: color-mix(in srgb, var(--aou-1) 50%, #fff);
-  border-radius: 8px;
+  line-height: 1.72;
+  letter-spacing: 0.005em;
   white-space: pre-wrap;
   word-break: break-word;
-  overflow: hidden;
-}
-
-:global([data-theme='dark']) .body {
-  background: var(--aou-1);
+  text-wrap: pretty;
 }
 
 .collapsed {
@@ -72,7 +91,17 @@
 
 @media (max-width: 767px) {
   .body {
+    padding: 2px 8px 3px 12px;
+    margin-inline-start: 8px;
     font-size: 13px;
-    line-height: 1.4;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .headerIcon,
+  .arrow {
+    transition: none;
   }
 }

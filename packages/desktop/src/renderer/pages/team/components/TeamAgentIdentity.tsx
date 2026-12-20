@@ -5,6 +5,7 @@ import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistantInfo';
 import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conversationCache';
 import { Robot } from '@icon-park/react';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 
 type Props = {
   assistant_name: string;
@@ -17,6 +18,7 @@ type Props = {
   logoClassName?: string;
   /** Used for emoji presets (text-based avatar) and the first-letter fallback circle. */
   avatarClassName?: string;
+  avatarSize?: number;
   nameClassName?: string;
   nameStyle?: React.CSSProperties;
   nameTestId?: string;
@@ -34,6 +36,7 @@ const TeamAgentIdentity: React.FC<Props> = ({
   className,
   logoClassName,
   avatarClassName,
+  avatarSize,
   nameClassName,
   nameStyle,
   nameTestId,
@@ -57,6 +60,16 @@ const TeamAgentIdentity: React.FC<Props> = ({
 
   const renderAvatar = () => {
     if (presetInfo) {
+      if (presetInfo.botAvatar) {
+        return (
+          <BotAvatarVisual
+            type={presetInfo.botAvatar}
+            size={avatarSize ?? 28}
+            paused={false}
+            className={resolvedLogoClassName}
+          />
+        );
+      }
       if (presetInfo.isFallback) {
         return (
           <span className={resolvedAvatarClassName}>
@@ -68,6 +81,16 @@ const TeamAgentIdentity: React.FC<Props> = ({
         return <span className={resolvedAvatarClassName}>{presetInfo.logo}</span>;
       }
       return <ThemedLogo src={presetInfo.logo} alt={displayName} className={resolvedLogoClassName} />;
+    }
+    if (agentAvatar.kind === 'bot') {
+      return (
+        <BotAvatarVisual
+          type={agentAvatar.value}
+          size={avatarSize ?? 28}
+          paused={false}
+          className={resolvedLogoClassName}
+        />
+      );
     }
     if (agentAvatar.kind === 'image') {
       return <ThemedLogo src={agentAvatar.value} alt={displayName} className={resolvedLogoClassName} />;

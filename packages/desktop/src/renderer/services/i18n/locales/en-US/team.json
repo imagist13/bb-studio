@@ -103,8 +103,8 @@
   },
   "view": {
     "label": "View",
+    "single": "Focus",
     "parallel": "Parallel",
-    "single": "Single",
     "board": "Board"
   },
   "warmup": {
@@ -152,6 +152,17 @@
     "sender": "Team",
     "contextResetSuccess": "Started a new context for {{memberName}}.",
     "contextResetRuntimeFailed": "The context was reset for {{memberName}}, but the agent failed to restart."
+  },
+  "collaboration": {
+    "placeholder": "Tell the team what to do next…",
+    "send": "Send",
+    "leaderRole": "Leader",
+    "memberRole": "Member",
+    "sendFailed": "Failed to send this message. Please try again.",
+    "emptyDescription": "Describe the outcome you want. The Leader will coordinate the team and report progress here.",
+    "loadFailed": "Could not load team activity.",
+    "working_one": "{{name}} is working",
+    "taskAssignedTo": "Assigned to {{name}}"
   },
   "activity": {
     "control": {

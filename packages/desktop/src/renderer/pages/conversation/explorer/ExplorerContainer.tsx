@@ -18,7 +18,7 @@
 
 import { Button, Input, Message, Modal, Spin, Tooltip } from '@arco-design/web-react';
 import { FoldUpOne, FolderPlus, Refresh } from '@icon-park/react';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import useSWR from 'swr';
 
@@ -189,6 +189,12 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
   // never reach the tree — a mismatch yields no roots rather than another
   // project's (宁空勿画错).
   const detail = data && data.project_id === projectId ? data : undefined;
+  const roots = useMemo(() => (detail ? toRootRefs(detail) : []), [detail]);
+  // Search roots = the project's pe roots (each folder root, rel=''). fs/search
+  // spans all bound folders; the front-end ranks the merged hit stream.
+  const searchRoots = useMemo(() => roots.map((root) => ({ pe_id: root.pe_id, relative_path: '' })), [roots]);
+  // pe_id → folder name for the search result's `PE · REL` secondary label.
+  const searchPeNames = useMemo(() => Object.fromEntries(roots.map((root) => [root.pe_id, root.title])), [roots]);
 
   // Let the workspace-collapse hook (keyed per-project via workspacePreferenceKey)
   // read + restore this project's panel open/closed preference. The hook starts
@@ -464,12 +470,6 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
   // another project's tree.
   if (!detail && isLoading) return <Spin loading />;
 
-  const roots = detail ? toRootRefs(detail) : [];
-  // Search roots = the project's pe roots (each folder root, rel=''). fs/search
-  // spans all bound folders; the front-end ranks the merged hit stream.
-  const searchRoots = roots.map((root) => ({ pe_id: root.pe_id, relative_path: '' }));
-  // pe_id → folder name for the search result's `PE · REL` secondary label.
-  const searchPeNames = Object.fromEntries(roots.map((root) => [root.pe_id, root.title]));
   const workspacePeId = detail?.explorer.workspace_pe_id;
   // Absolute path of the workspace root (derived display_path) for the
   // open-externally button.
@@ -513,12 +513,23 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
     <Button
       type='text'
       size='small'
-      className={`flex-shrink-0 !px-8px ${activeTab === key ? '!text-t-primary !font-medium !bg-2' : '!text-t-secondary'}`}
+      className={`relative !h-28px !flex-shrink-0 !rounded-4px !bg-transparent !px-7px hover:!bg-transparent ${
+        activeTab === key ? '!font-medium !text-t-primary' : '!text-t-secondary hover:!text-t-primary'
+      }`}
       onClick={() => setActiveTab(key)}
     >
       {label}
+      <span
+        aria-hidden='true'
+        className={`absolute bottom-0 left-7px right-7px h-2px rounded-full ${
+          activeTab === key ? 'bg-[var(--color-primary)]' : 'bg-transparent'
+        }`}
+      />
     </Button>
   );
+
+  const toolbarButtonClass =
+    'flex items-center justify-center !h-24px !w-24px !min-w-24px !rounded-4px !p-0 !text-t-secondary hover:!bg-fill-2 hover:!text-t-primary';
 
   return (
     <div className='h-full flex flex-col min-h-0'>
@@ -539,12 +550,12 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
           text / search icon / tree arrow) starts at 20px. 12px is not arbitrary —
           the sider's resize handle covers the leftmost 12px and sits above this
           content, so anything placed to its left cannot be clicked. */}
-      <div className='flex items-center gap-4px ps-12px pe-8px py-4px flex-shrink-0 border-b border-[var(--bg-3)]'>
+      <div className='flex items-center gap-4px ps-12px pe-6px py-2px flex-shrink-0 border-b border-[var(--bg-3)]'>
         <div className='flex items-center gap-2px overflow-x-auto flex-1 min-w-0'>
           {tabButton('files', t('conversation.explorer.tabs.files'))}
           {tabButton('changes', t('conversation.explorer.tabs.changes'))}
         </div>
-        <div className='flex items-center gap-2px flex-shrink-0'>
+        <div className='flex items-center gap-1px flex-shrink-0'>
           {/* Right cluster order (VS Code parity): project-scope actions first (add
               folder, open workspace), then view actions grouped at the far right
               (refresh, collapse-all). Refresh shows on both tabs (tab-scoped
@@ -558,8 +569,8 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
             <Button
               type='text'
               size='small'
-              className='flex items-center justify-center'
-              icon={<FolderPlus theme='outline' size='16' />}
+              className={toolbarButtonClass}
+              icon={<FolderPlus theme='outline' size='15' />}
               aria-label={t('conversation.explorer.addFolder')}
               onClick={handleAddFolder}
             />
@@ -577,9 +588,9 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
             <Button
               type='text'
               size='small'
-              className='flex items-center justify-center'
+              className={toolbarButtonClass}
               loading={refreshing}
-              icon={<Refresh theme='outline' size='16' />}
+              icon={<Refresh theme='outline' size='15' />}
               aria-label={
                 activeTab === 'changes'
                   ? t('conversation.explorer.refreshChanges')
@@ -593,8 +604,8 @@ export const ExplorerContainer: React.FC<ExplorerContainerProps> = ({ projectId 
               <Button
                 type='text'
                 size='small'
-                className='flex items-center justify-center'
-                icon={<FoldUpOne theme='outline' size='16' />}
+                className={toolbarButtonClass}
+                icon={<FoldUpOne theme='outline' size='15' />}
                 aria-label={t('conversation.explorer.collapseAll')}
                 onClick={() => collapseAll()}
               />

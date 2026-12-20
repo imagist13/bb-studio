@@ -11,6 +11,7 @@ import { useTranslation } from 'react-i18next';
 import type { Assistant } from '@/common/types/agent/assistantTypes';
 import { resolveAgentAvatar, useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 import {
   type AgentManagementStatus,
   type ManagedAgent,
@@ -130,9 +131,14 @@ const AgentCard: React.FC<AgentCardProps> = (props) => {
         <Avatar
           size={32}
           shape='square'
-          style={{ flexShrink: 0, backgroundColor: avatar.kind === 'image' ? 'transparent' : 'var(--color-fill-2)' }}
+          style={{
+            flexShrink: 0,
+            backgroundColor: avatar.kind === 'image' || avatar.kind === 'bot' ? 'transparent' : 'var(--color-fill-2)',
+          }}
         >
-          {avatar.kind === 'image' ? (
+          {avatar.kind === 'bot' ? (
+            <BotAvatarVisual type={avatar.value} size={30} />
+          ) : avatar.kind === 'image' ? (
             <ThemedLogo
               src={avatar.value}
               alt={agent.name}

@@ -13,7 +13,7 @@ import type { AgentModeOption } from '@/renderer/utils/model/agentTypes';
 import { useLayoutContext } from '@/renderer/hooks/context/LayoutContext';
 import { AgentLogoIcon } from './AgentBadge';
 import { Dropdown, Menu, Message, Tooltip } from '@arco-design/web-react';
-import { Down } from '@icon-park/react';
+import { CheckSmall, Down, Time } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import RuntimeSelectorPill from './RuntimeSelectorPill';
@@ -254,8 +254,12 @@ const AgentModeSelector: React.FC<AgentModeSelectorProps> = ({
                   trailing badge is deliberate — the menu is ~260px and its labels already
                   truncate, so a right-hand "下一轮生效" would overflow. The two markers
                   are mutually exclusive by construction. */}
-              <span aria-hidden='true' className='w-16px shrink-0 text-primary'>
-                {current_mode === mode.value ? '✓' : pendingMode === mode.value ? '⏱' : ''}
+              <span aria-hidden='true' className='flex w-14px shrink-0 items-center justify-center text-t-secondary'>
+                {current_mode === mode.value ? (
+                  <CheckSmall theme='outline' size='14' fill='currentColor' />
+                ) : pendingMode === mode.value ? (
+                  <Time theme='outline' size='14' fill='currentColor' className='text-t-tertiary' />
+                ) : null}
               </span>
               {mode.description ? (
                 <Tooltip content={mode.description} position='right'>

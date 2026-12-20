@@ -14,11 +14,13 @@ import type { AgentLogoMap } from '@/renderer/utils/model/agentLogo';
 import { resolveAgentLogo, useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import { isLikelyLocalFilePath, resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
 import useSWR from 'swr';
+import type { BotAvatarType } from 'bot-avatars';
 export interface PresetAssistantInfo {
   name: string;
   logo: string;
   isEmoji: boolean;
   isFallback?: boolean;
+  botAvatar?: BotAvatarType;
   backend?: string;
   assistantId?: string;
 }
@@ -132,8 +134,16 @@ function resolveLegacyRuntimeDisplayName(conversation: TChatConversation): strin
  * 规范化头像：支持 emoji / 内置 svg / 扩展资源 URL
  * Normalize avatar to either emoji text or a renderable image URL
  */
-function normalizeAvatar(avatar: string | undefined): { logo: string; isEmoji: boolean; isFallback?: boolean } {
+function normalizeAvatar(avatar: string | undefined): {
+  logo: string;
+  isEmoji: boolean;
+  isFallback?: boolean;
+  botAvatar?: BotAvatarType;
+} {
   const resolved = resolveAssistantAvatar(avatar);
+  if (resolved.kind === 'bot') {
+    return { logo: avatar?.trim() || '', isEmoji: false, botAvatar: resolved.value };
+  }
   if (resolved.kind === 'image') {
     return { logo: resolved.value, isEmoji: false };
   }
@@ -221,6 +231,7 @@ function buildPresetInfoFromAssistant(assistant: Assistant, locale: string): Pre
     logo: normalized.logo,
     isEmoji: normalized.isEmoji,
     isFallback: normalized.isFallback,
+    botAvatar: normalized.botAvatar,
     backend: assistantRuntimeKey(assistant) || undefined,
     assistantId: assistant.id,
   };
@@ -235,6 +246,7 @@ function buildPresetInfoFromConversationAssistant(
     logo: normalized.logo,
     isEmoji: normalized.isEmoji,
     isFallback: normalized.isFallback,
+    botAvatar: normalized.botAvatar,
     backend: assistant.backend,
     assistantId: assistant.id,
   };
@@ -336,6 +348,7 @@ export function usePresetAssistantInfo(conversation: TChatConversation | undefin
             logo: normalized.logo,
             isEmoji: normalized.isEmoji,
             isFallback: normalized.isFallback,
+            botAvatar: normalized.botAvatar,
           },
           isLoading: false,
         };
@@ -410,6 +423,7 @@ export function usePresetAssistantInfo(conversation: TChatConversation | undefin
               logo: normalized.logo,
               isEmoji: normalized.isEmoji,
               isFallback: normalized.isFallback,
+              botAvatar: normalized.botAvatar,
             },
             isLoading: false,
           };

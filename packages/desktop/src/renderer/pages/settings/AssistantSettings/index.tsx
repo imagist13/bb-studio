@@ -26,6 +26,8 @@ import AssistantHomeTabs from './home/AssistantHomeTabs';
 import DeleteAssistantModal from './DeleteAssistantModal';
 import SkillConfirmModals from './SkillConfirmModals';
 import type { AssistantEditorViewModel, AssistantListItem } from './types';
+import { isBuiltinAvatarGalleryOption } from '@/renderer/utils/model/assistantAvatar';
+import { resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
 import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -71,7 +73,7 @@ const AssistantSettings: React.FC = () => {
   const builtinAvatarOptions = useMemo(
     () =>
       assistants
-        .filter((assistant) => assistant.source === 'builtin' && assistant.avatar?.startsWith('/api/assistants/'))
+        .filter(isBuiltinAvatarGalleryOption)
         .map((assistant) => {
           const src = resolveAvatarImageSrc(assistant.avatar);
           if (!src) {
@@ -102,7 +104,10 @@ const AssistantSettings: React.FC = () => {
     [editor.editAgent, localeKey, managedAgentRuntimeCatalog]
   );
 
-  const editAvatarImage = editor.editAvatarPreview || resolveAvatarImageSrc(editor.editAvatar);
+  const editAvatarImage =
+    resolveAssistantAvatar(editor.editAvatar).kind === 'bot'
+      ? undefined
+      : editor.editAvatarPreview || resolveAvatarImageSrc(editor.editAvatar);
   const hasConsumedNavigationIntentRef = useRef(false);
   const showEditor = editor.editVisible && (editor.isCreating || activeAssistantId !== null);
   const editorViewModel: AssistantEditorViewModel = {

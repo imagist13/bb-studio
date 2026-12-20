@@ -1,0 +1,367 @@
+/**
+ * @license
+ * Copyright 2025 BBUI (bbui.dev)
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+.root {
+  color: var(--color-text-1);
+  background: var(--bg-base);
+}
+
+.layout {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+.chatColumn {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  background: var(--bg-1);
+}
+
+.scrollArea {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 20px 8px 22px;
+  scrollbar-color: var(--bg-4) transparent;
+  scrollbar-width: thin;
+}
+
+.thread {
+  display: flex;
+  max-width: 920px;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto;
+}
+
+.messageGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.messageGroupMine {
+  align-items: flex-end;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.identityAvatar {
+  width: 26px;
+  height: 26px;
+}
+
+.messageLabel {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--color-text-1);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.messageRole {
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.agentContent {
+  min-width: 0;
+  margin-left: 34px;
+}
+
+.agentContent .bubble {
+  max-width: min(760px, 100%);
+}
+
+.messageRow {
+  display: flex;
+  max-width: 100%;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--member-color) 28%, transparent);
+  border-radius: 50%;
+  background: var(--bg-2);
+  color: var(--member-color);
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1;
+}
+
+.botAvatar {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  overflow: visible;
+  color: var(--member-color);
+}
+
+.identityAvatar.botAvatar {
+  width: 40px;
+  height: 40px;
+  margin-inline: -6px -4px;
+}
+
+.bubble {
+  max-width: min(760px, 88%);
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: var(--bg-2);
+  color: var(--color-text-1);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bubbleMine {
+  background: var(--bg-3);
+}
+
+.bubbleText {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.markdown {
+  color: inherit;
+  font-size: inherit;
+}
+
+.markdown :global(.markdown-shadow-body) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.messageMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.taskBubble {
+  display: grid;
+  min-width: min(420px, 70vw);
+  gap: 5px;
+  padding: 11px 16px;
+  border-radius: 18px;
+  background: var(--bg-2);
+}
+
+.taskLine {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text-secondary);
+  font-family: var(--font-mono, ui-monospace, 'Cascadia Code', Consolas, monospace);
+  font-size: 12.5px;
+}
+
+.taskSubject {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.taskDescription {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.taskStatus {
+  color: var(--text-disabled);
+  font-size: 11px;
+}
+
+.typingBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 16px;
+}
+
+.typingBubble span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  animation: typing 1.2s ease-in-out infinite;
+}
+
+.typingBubble span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.typingBubble span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.5;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typingBubble span {
+    animation: none;
+  }
+}
+
+.empty {
+  display: flex;
+  max-width: 420px;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin: 120px auto 0;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.emptyAvatars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emptyAvatars .avatar {
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 0 0 3px var(--bg-1);
+  font-size: 13px;
+}
+
+.emptyAvatars .avatar + .avatar {
+  margin-left: -10px;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.composerWrap {
+  padding: 8px 20px 20px 22px;
+}
+
+.composerForm {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--border-base);
+  border-radius: 28px;
+  background: var(--bg-2);
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--color-text-1) 9%, transparent);
+}
+
+.composer:focus-within {
+  border-color: var(--bg-4);
+}
+
+.textarea {
+  min-height: 36px;
+  flex: 1;
+}
+
+.composer :global(.arco-textarea),
+.composer :global(.arco-textarea:hover),
+.composer :global(.arco-textarea:focus) {
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-text-1);
+  padding: 8px 4px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.composer :global(.arco-textarea::placeholder) {
+  color: var(--text-secondary);
+}
+
+.sendButton:global(.arco-btn) {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 0;
+  background: var(--color-text-1);
+  color: var(--bg-base);
+}
+
+.sendButton:global(.arco-btn:hover) {
+  background: var(--color-text-1);
+  transform: scale(1.05);
+}
+
+.sendButton:global(.arco-btn-disabled),
+.sendButton:global(.arco-btn-disabled:hover) {
+  background: var(--color-text-1);
+  color: var(--bg-base);
+  opacity: 0.35;
+  transform: none;
+}
+
+@media (max-width: 600px) {
+  .scrollArea {
+    padding-inline: 14px 12px;
+  }
+
+  .composerWrap {
+    padding-inline: 14px 12px;
+  }
+
+  .agentContent {
+    margin-left: 32px;
+  }
+
+  .taskBubble {
+    min-width: 0;
+  }
+}

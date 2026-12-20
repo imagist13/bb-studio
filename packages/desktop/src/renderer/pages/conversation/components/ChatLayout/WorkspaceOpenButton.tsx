@@ -1,7 +1,7 @@
 import { ipcBridge } from '@/common';
 import { isElectronDesktop } from '@/renderer/utils/platform';
 import { useOptionalPreviewContext } from '@/renderer/pages/conversation/Preview/context/PreviewContext';
-import { Browser, Command, Down, FolderOpen, Terminal } from '@icon-park/react';
+import { Browser, CheckSmall, Command, Down, FolderOpen, Terminal } from '@icon-park/react';
 import { Button, Dropdown, Tooltip } from '@arco-design/web-react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -114,25 +114,25 @@ const WorkspaceOpenButton: React.FC<WorkspaceOpenButtonProps> = ({ workspacePath
       {
         key: 'vscode',
         label: t('conversation.workspace.openWith.vscode', { defaultValue: 'VS Code' }),
-        icon: <Command size={16} />,
+        icon: <Command size={15} />,
         available: !isTemporary && vscodeInstalled,
       },
       {
         key: 'terminal',
         label: t('conversation.workspace.openWith.terminal', { defaultValue: 'Terminal' }),
-        icon: <Terminal size={16} />,
+        icon: <Terminal size={15} />,
         available: !isTemporary,
       },
       {
         key: 'explorer',
         label: t('conversation.workspace.openWith.explorer', { defaultValue: 'File Explorer' }),
-        icon: <FolderOpen size={16} />,
+        icon: <FolderOpen size={15} />,
         available: !isTemporary,
       },
       {
         key: 'browser',
         label: t('conversation.workspace.openWith.browser', { defaultValue: 'Browser' }),
-        icon: <Browser size={16} />,
+        icon: <Browser size={15} />,
         available: Boolean(openBrowserTab),
       },
     ],
@@ -180,21 +180,28 @@ const WorkspaceOpenButton: React.FC<WorkspaceOpenButtonProps> = ({ workspacePath
   if (availableOptions.length === 0) return null;
 
   const dropdownList = (
-    <div className='workspace-open-dropdown p-4px'>
+    <div className='workspace-open-dropdown min-w-168px rounded-8px border border-solid border-[var(--color-border-2)] bg-[var(--color-bg-popup)] p-4px shadow-[var(--bb-overlay-shadow)]'>
       {availableOptions.map((option, index) => (
         <React.Fragment key={option.key}>
           {/* 分隔线：应用内浏览器与"拉起外部程序"是两类行为
               Divider: the in-app browser behaves differently from launching external programs */}
           {option.key === 'browser' && index > 0 && <div className='my-4px mx-8px h-1px bg-[var(--color-border-2)]' />}
           <div
-            className={`workspace-open-dropdown-item flex items-center gap-8px px-12px py-8px cursor-pointer hover:bg-[var(--color-fill-2)] rounded-4px transition-colors ${
+            className={`workspace-open-dropdown-item flex items-center gap-6px px-8px py-6px cursor-pointer hover:bg-[var(--color-fill-2)] rounded-5px text-13px transition-colors ${
               currentTool === option.key ? 'bg-[var(--color-fill-2)]' : ''
             }`}
             onClick={() => handleOpenWith(option.key)}
           >
-            <span className='flex items-center justify-center w-20px h-20px'>{option.icon}</span>
-            <span className='text-14px'>{option.label}</span>
-            {currentTool === option.key && <span className='ms-auto text-12px text-[var(--color-text-3)]'>✓</span>}
+            <span className='flex h-16px w-16px items-center justify-center'>{option.icon}</span>
+            <span>{option.label}</span>
+            {currentTool === option.key && (
+              <CheckSmall
+                theme='outline'
+                size='14'
+                fill='currentColor'
+                className='ms-auto text-[var(--color-text-3)]'
+              />
+            )}
           </div>
         </React.Fragment>
       ))}
@@ -207,7 +214,7 @@ const WorkspaceOpenButton: React.FC<WorkspaceOpenButtonProps> = ({ workspacePath
         <Button
           type='text'
           size='small'
-          className='workspace-open-button__btn flex items-center gap-4px ps-8px pe-4px'
+          className='workspace-open-button__btn !h-24px !w-24px !min-w-24px !rounded-4px !p-0 !text-t-secondary hover:!bg-fill-2 hover:!text-t-primary'
           onClick={() => handleOpenWith(currentTool)}
         >
           {currentIcon}
@@ -224,7 +231,7 @@ const WorkspaceOpenButton: React.FC<WorkspaceOpenButtonProps> = ({ workspacePath
         <Button
           type='text'
           size='small'
-          className='workspace-open-button__dropdown-btn ps-2px pe-4px'
+          className='workspace-open-button__dropdown-btn !h-24px !w-14px !min-w-14px !rounded-4px !p-0 !text-t-secondary hover:!bg-fill-2 hover:!text-t-primary'
           style={{ marginInlineStart: '-4px' }}
         >
           <Down size={12} className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`} />

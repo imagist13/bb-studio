@@ -186,7 +186,6 @@ const BbrsSendBox: React.FC<{
     enabled: Boolean(conversation_id),
   });
   const runtimeMode = runtimeConfig.mode;
-  const runtimeThoughtLevel = runtimeConfig.thoughtLevel;
 
   useEffect(() => {
     if (!runtimeMode?.currentValue) return;
@@ -576,33 +575,6 @@ const BbrsSendBox: React.FC<{
       ...attachEntries,
     ];
 
-    if (runtimeThoughtLevel) {
-      entries.splice(1, 0, {
-        key: 'thought-level',
-        icon: <Brain theme='outline' size='16' />,
-        label: t('agent.thoughtLevel.label'),
-        meta:
-          runtimeThoughtLevel.options.find((item) => item.value === runtimeThoughtLevel.currentValue)?.label ||
-          runtimeThoughtLevel.currentValue ||
-          '',
-        submenu: {
-          title: t('agent.thoughtLevel.label'),
-          options: runtimeThoughtLevel.options.map((item) => ({
-            key: item.value,
-            label: item.label,
-            description: item.description ?? undefined,
-            active: runtimeThoughtLevel.currentValue === item.value,
-          })),
-          onSelect: (value) => {
-            void runtimeConfig
-              .setConfigOption(runtimeThoughtLevel.id, value)
-              .then(() => Message.success(t('agent.thoughtLevel.switchSuccess')))
-              .catch((error) => Message.error(t(configErrorMessageKey(error))));
-          },
-        },
-      });
-    }
-
     if (loadedSkills.length > 0) {
       const skillOptions: MobileActionSheetOption[] = loadedSkills.map((name) => ({
         key: name,
@@ -662,7 +634,6 @@ const BbrsSendBox: React.FC<{
     modelSelection,
     runtimeConfig,
     runtimeMode,
-    runtimeThoughtLevel,
     setContent,
     t,
   ]);

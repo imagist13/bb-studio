@@ -15,21 +15,22 @@ type Props = {
 };
 
 /**
- * 并行 / 单聊视图切换 —— 放在标题行右侧的分段控件。
- * 并行：所有成员并排；单聊：全屏当前选中成员。
+ * Segmented control for the focused, parallel, and board team views. Focused
+ * is the team's primary collaboration page; parallel and board stay available
+ * as secondary views with their existing behavior.
  */
 const TeamViewToggle: React.FC<Props> = ({ value, onChange }) => {
   const { t } = useTranslation();
   const options: Array<{ mode: TeamViewMode; icon: React.ReactNode; label: string }> = [
     {
+      mode: 'single',
+      icon: <Square theme='outline' size='15' fill='currentColor' />,
+      label: t('team.view.single', { defaultValue: 'Focus' }),
+    },
+    {
       mode: 'parallel',
       icon: <AllApplication theme='outline' size='15' fill='currentColor' />,
       label: t('team.view.parallel', { defaultValue: 'Parallel' }),
-    },
-    {
-      mode: 'single',
-      icon: <Square theme='outline' size='15' fill='currentColor' />,
-      label: t('team.view.single', { defaultValue: 'Single' }),
     },
     {
       mode: 'board',

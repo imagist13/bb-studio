@@ -49,6 +49,10 @@ const teamEventMocks = vi.hoisted(() => {
   };
 });
 
+const workspaceMocks = vi.hoisted(() => ({
+  refreshCurrentExplorerRoots: vi.fn(() => Promise.resolve()),
+}));
+
 vi.mock('@/common', () => ({
   ipcBridge: {
     team: {
@@ -61,6 +65,10 @@ vi.mock('@/common', () => ({
     },
     realtime: { reconnected: { on: teamEventMocks.on.reconnected } },
   },
+}));
+
+vi.mock('@/renderer/pages/conversation/explorer/explorerStore', () => ({
+  refreshCurrentExplorerRoots: workspaceMocks.refreshCurrentExplorerRoots,
 }));
 
 const slotWork = (slot_id: string, overrides: Partial<ITeamSlotWork> = {}): ITeamSlotWork => ({
@@ -98,6 +106,7 @@ const runEvent = (overrides: Partial<ITeamRunEvent> = {}): ITeamRunEvent => ({
 describe('useTeamRunView', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    workspaceMocks.refreshCurrentExplorerRoots.mockResolvedValue(undefined);
     teamEventMocks.invoke.getRunState.mockResolvedValue({
       session_generation: null,
       active_run: null,
@@ -574,5 +583,82 @@ describe('useTeamRunView', () => {
     act(() => runUpdated(runEvent()));
 
     expect(result.current.state.sessionStopped).toBe(false);
+  });
+
+  it('refreshes watched explorer roots once after team work becomes idle', async () => {
+    const { result, unmount } = renderHook(() => useTeamRunView('team-1'));
+    await waitFor(() => expect(teamEventMocks.invoke.getRunState).toHaveBeenCalledTimes(1));
+    const runUpdated = teamEventMocks.handlers.runUpdated as TeamRunHandler;
+    const runCompleted = teamEventMocks.handlers.runCompleted as TeamRunHandler;
+    vi.useFakeTimers();
+
+    try {
+      act(() => runUpdated(runEvent()));
+      act(() =>
+        runCompleted(
+          runEvent({
+            status: 'completed',
+            slot_work: [
+              slotWork('lead', {
+                state: 'idle',
+                queued_background_count: 0,
+              }),
+            ],
+          })
+        )
+      );
+
+      expect(result.current.state.activeRun).toBeUndefined();
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(349);
+      });
+      expect(workspaceMocks.refreshCurrentExplorerRoots).not.toHaveBeenCalled();
+
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(1);
+      });
+      expect(workspaceMocks.refreshCurrentExplorerRoots).toHaveBeenCalledTimes(1);
+    } finally {
+      unmount();
+      vi.useRealTimers();
+    }
+  });
+
+  it('cancels the workspace refresh when another run starts during the settle window', async () => {
+    const { result, unmount } = renderHook(() => useTeamRunView('team-1'));
+    await waitFor(() => expect(teamEventMocks.invoke.getRunState).toHaveBeenCalledTimes(1));
+    const runUpdated = teamEventMocks.handlers.runUpdated as TeamRunHandler;
+    const runCompleted = teamEventMocks.handlers.runCompleted as TeamRunHandler;
+    vi.useFakeTimers();
+
+    try {
+      act(() => runUpdated(runEvent()));
+      act(() =>
+        runCompleted(
+          runEvent({
+            status: 'completed',
+            slot_work: [
+              slotWork('lead', {
+                state: 'idle',
+                queued_background_count: 0,
+              }),
+            ],
+          })
+        )
+      );
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(100);
+      });
+      act(() => runUpdated(runEvent({ team_run_id: 'run-2' })));
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(400);
+      });
+
+      expect(result.current.state.activeRun?.team_run_id).toBe('run-2');
+      expect(workspaceMocks.refreshCurrentExplorerRoots).not.toHaveBeenCalled();
+    } finally {
+      unmount();
+      vi.useRealTimers();
+    }
   });
 });

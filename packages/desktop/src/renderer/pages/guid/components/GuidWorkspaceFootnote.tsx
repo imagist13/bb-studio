@@ -96,7 +96,7 @@ const GuidWorkspaceFootnote: React.FC<GuidWorkspaceFootnoteProps> = ({
       position: 'fixed',
       left: rect.left,
       bottom: window.innerHeight - rect.top + 6,
-      minWidth: 230,
+      minWidth: Math.max(236, Math.ceil(rect.width)),
       zIndex: 9999,
     });
     setOpen(true);
@@ -144,7 +144,7 @@ const GuidWorkspaceFootnote: React.FC<GuidWorkspaceFootnoteProps> = ({
   const dropdownEl = open
     ? createPortal(
         <div ref={dropdownRef} className={styles.wsDropdown} style={dropdownStyle}>
-          <div className='mb-8px'>
+          <div className='mb-4px'>
             <BbInlineSearchInput
               className='w-full'
               ref={searchRef}

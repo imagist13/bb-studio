@@ -494,6 +494,16 @@ export const refreshRoot = (peId: string): Promise<void> => {
     });
 };
 
+/**
+ * Remount every watched directory under the currently open project. Callers
+ * should use this when an external workflow may have changed files without a
+ * reliable `fs/delta` delivery, such as a Team run reaching a terminal state.
+ */
+export const refreshCurrentExplorerRoots = async (): Promise<void> => {
+  const rootIds = [...new Set(roots.map((root) => root.pe_id))];
+  await Promise.all(rootIds.map((peId) => refreshRoot(peId)));
+};
+
 export const subscribeExplorer = (listener: () => void): (() => void) => {
   listeners.add(listener);
   return () => {

@@ -134,9 +134,15 @@ const GuidModelSelector: React.FC<GuidModelSelectorProps> = ({
       ? providerCompositeId(current_model.id, current_model.use_model || '')
       : null;
     const addModelItem = (
-      <Menu.Item key='add-model' className='text-12px text-t-secondary' onClick={() => navigate('/settings/model')}>
-        <Plus theme='outline' size='12' />
-        {t('settings.addModel')}
+      <Menu.Item
+        key='add-model'
+        className='guid-model-add text-13px text-t-secondary'
+        onClick={() => navigate('/settings/model')}
+      >
+        <span className='flex items-center gap-6px'>
+          <Plus theme='outline' size='14' />
+          {t('settings.addModel')}
+        </span>
       </Menu.Item>
     );
 
