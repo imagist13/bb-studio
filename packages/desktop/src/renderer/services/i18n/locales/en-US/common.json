@@ -86,10 +86,6 @@
       "title": "BBUI installation is incomplete",
       "description": "This installation is missing required local resources, so BBCore cannot start. Please download and reinstall the latest BBUI. If the issue returns after reinstalling, check whether security or antivirus software quarantined BBCore.",
       "downloadLatest": "Download latest",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
       "runtimeComponentDescription": "This installation is missing required bundled runtime components, so {{resource}} cannot start. Reinstall the latest BBUI package. If it still happens after reinstalling, check whether security or antivirus software quarantined BBUI components."
     },
     "packageArchitectureMismatch": {
@@ -98,11 +94,7 @@
     },
     "dataMigration": {
       "title": "Local data migration failed",
-      "description": "BBUI opened, but BBCore stopped while initializing local data. Reinstalling BBUI may not fix this. Send a diagnostics report or contact support so the local database migration can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "description": "BBUI opened, but BBCore stopped while initializing local data. Reinstalling BBUI may not fix this. Contact support so the local database migration can be inspected."
     },
     "databaseNewerThanApp": {
       "title": "A newer version of BBUI is required",
@@ -111,29 +103,16 @@
     },
     "localDataRepair": {
       "title": "Local data repair failed",
-      "description": "BBUI opened, but BBCore stopped while preparing local startup data such as assistant or agent records. Reinstalling BBUI may not fix this. Send a diagnostics report or contact support so the local database can be inspected.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "description": "BBUI opened, but BBCore stopped while preparing local startup data such as assistant or agent records. Reinstalling BBUI may not fix this. Contact support so the local database can be inspected."
     },
     "startupDirectory": {
       "title": "Startup directory is unavailable",
-      "description": "BBUI opened, but BBCore could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart BBUI.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report"
+      "description": "BBUI opened, but BBCore could not start because the configured work or log directory is missing, unavailable, or blocked by permissions. Check that the configured directories exist and are writable, then restart BBUI."
     },
     "recoverableDatabaseCorruption": {
       "title": "Local data is corrupted",
       "description": "BBUI detected that the local database is corrupted and cannot continue startup. After confirmation, BBUI will back up the old database and create a new local database to continue startup. Past conversations will no longer be shown, and the old database will be kept as a backup file.",
       "confirmRebuild": "Back up old DB and rebuild new DB",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsHint": "Sending diagnostics will not modify the local database.",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
       "rebuildFailed": "Failed to back up old DB and rebuild new DB",
       "confirmDialog": {
         "title": "Rebuild the database?",
@@ -144,12 +123,7 @@
     },
     "transientConcurrentStartup": {
       "title": "BBUI is starting up",
-      "description": "Another BBUI startup was still using the local data when this window opened. This is temporary and your data is safe — no reinstall is needed. Please wait a moment and try again, or restart BBUI.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics report sent",
-      "diagnosticsReportFailed": "Failed to send diagnostics report",
-      "diagnosticsHint": "If this keeps happening, you can send a diagnostics report."
+      "description": "Another BBUI startup was still using the local data when this window opened. This is temporary and your data is safe — no reinstall is needed. Please wait a moment and try again, or restart BBUI."
     },
     "pendingSlow": {
       "title": "Starting up",
@@ -157,27 +131,15 @@
     },
     "exited": {
       "title": "Startup didn't complete",
-      "description": "BBCore couldn't finish starting and has exited. Please restart the app; if this keeps happening, please send diagnostics.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics reported",
-      "diagnosticsReportFailed": "Failed to send diagnostics, please retry"
+      "description": "BBCore couldn't finish starting and has exited. Please restart the app."
     },
     "portReportTimeout": {
       "title": "Startup timed out",
-      "description": "BBCore didn't finish starting within the expected time. Please restart the app; if this keeps happening, please send diagnostics.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics reported",
-      "diagnosticsReportFailed": "Failed to send diagnostics, please retry"
+      "description": "BBCore didn't finish starting within the expected time. Please restart the app."
     },
     "startupFailed": {
       "title": "Startup failed",
-      "description": "BBCore failed to start. Please restart the app; if this keeps happening, please send diagnostics.",
-      "sendDiagnostics": "Send diagnostics",
-      "diagnosticsSent": "Diagnostics sent",
-      "diagnosticsReportSuccess": "Diagnostics reported",
-      "diagnosticsReportFailed": "Failed to send diagnostics, please retry"
+      "description": "BBCore failed to start. Please restart the app."
     }
   },
   "fileAttach.addFiles": "Add files",

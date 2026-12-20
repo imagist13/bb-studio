@@ -86,23 +86,17 @@ export const SearchPanel: React.FC<SearchPanelProps> = ({ roots, peNames, onReve
 
   return (
     <div className='h-full flex flex-col min-h-0'>
-      {/* pt-8px 让搜索框跟上方 tab 栏那条分割线拉开距离，不再贴着它。
-          ps-12px 把输入框外框对到面板基准线；输入框自带 12px 内边距会把里面的放大镜
-          推到 24px，用 !ps-8px 收成 8px，图标正好落在 20px —— 与 tab 文字、树箭头
-          同一条线（见 ExplorerContainer.tsx 的基准线说明）。
-
-          pt-8px lifts the box off the tab bar's bottom border instead of touching it.
-          ps-12px puts the input's outer border on the panel baseline; the input's own
-          12px inner padding would push the magnifier to 24px, so !ps-8px trims it to
-          8px and lands the icon at 20px — the same line as the tab text and the tree
-          arrow (see the baseline note in ExplorerContainer.tsx). */}
-      <div className='flex-shrink-0 ps-12px pe-8px pt-8px pb-4px'>
+      {/* A small top gap separates the filter from the tab bar. The outer
+          inset follows the 12px panel baseline, while `.explorer-search` uses
+          8px inner padding so the icon starts on the same 20px line as the tab
+          text and tree arrow (see the baseline note in ExplorerContainer.tsx). */}
+      <div className='flex-shrink-0 ps-12px pe-6px pt-6px pb-4px'>
         <Input
           value={query}
           onChange={onQueryChange}
           allowClear
           size='small'
-          className='[&_.arco-input-inner-wrapper]:!ps-8px'
+          className='explorer-search'
           prefix={<Search theme='outline' size='14' />}
           placeholder={t('conversation.explorer.search.placeholder')}
           aria-label={t('conversation.explorer.search.placeholder')}

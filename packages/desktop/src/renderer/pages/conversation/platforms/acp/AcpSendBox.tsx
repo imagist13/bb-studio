@@ -173,11 +173,6 @@ const AcpSendBox: React.FC<{
     enabled: true,
   });
   const runtimeMode = runtimeConfig.mode;
-  const runtimeThoughtLevel = runtimeConfig.thoughtLevel;
-  const handleThoughtLevelSetOption = useCallback(
-    async (optionId: string, value: string) => runtimeConfig.setConfigOption(optionId, value),
-    [runtimeConfig]
-  );
 
   // Drive the mobile sheet's model entry off the same source AcpModelSelector uses
   const {
@@ -583,32 +578,6 @@ Please check your local CLI tool authentication status`,
       });
     }
 
-    if (runtimeThoughtLevel) {
-      entries.push({
-        key: 'thought-level',
-        icon: <Brain theme='outline' size='16' />,
-        label: t('agent.thoughtLevel.label'),
-        meta:
-          runtimeThoughtLevel.options.find((item) => item.value === runtimeThoughtLevel.currentValue)?.label ||
-          runtimeThoughtLevel.currentValue ||
-          '',
-        submenu: {
-          title: t('agent.thoughtLevel.label'),
-          options: runtimeThoughtLevel.options.map((item) => ({
-            key: item.value,
-            label: item.label,
-            description: item.description ?? undefined,
-            active: runtimeThoughtLevel.currentValue === item.value,
-          })),
-          onSelect: (value) => {
-            void handleThoughtLevelSetOption(runtimeThoughtLevel.id, value)
-              .then(() => Message.success(t('agent.thoughtLevel.switchSuccess')))
-              .catch((error) => Message.error(t(configErrorMessageKey(error))));
-          },
-        },
-      });
-    }
-
     if (modeOptions.length > 0) {
       entries.push({
         key: 'permission',
@@ -682,13 +651,11 @@ Please check your local CLI tool authentication status`,
     canSwitchModel,
     currentMode,
     handleSheetModeChange,
-    handleThoughtLevelSetOption,
     isMobile,
     loadedMcpStatuses,
     loadedSkills,
     model_info,
     runtimeMode,
-    runtimeThoughtLevel,
     selectModel,
     setContent,
     t,

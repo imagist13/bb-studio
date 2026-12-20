@@ -10,6 +10,7 @@ import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistant
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
 import { getConversationOrNull } from '@/renderer/pages/conversation/utils/conversationCache';
 import { Robot } from '@icon-park/react';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 
 type Props = {
   senderName: string;
@@ -33,6 +34,9 @@ const TeammateMessageAvatar: React.FC<Props> = ({ senderName, senderConversation
   const { info: presetInfo } = usePresetAssistantInfo(conversation ?? undefined);
 
   if (presetInfo) {
+    if (presetInfo.botAvatar) {
+      return <BotAvatarVisual type={presetInfo.botAvatar} size={24} />;
+    }
     if (presetInfo.isFallback) {
       return (
         <span className='w-20px h-20px rounded-full flex items-center justify-center text-12px leading-none bg-fill-2'>

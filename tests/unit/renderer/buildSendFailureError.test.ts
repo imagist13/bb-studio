@@ -28,7 +28,6 @@ describe('buildSendFailureError', () => {
       ownership: 'bb',
       detail: 'Conflict: Conversation is already processing a message',
       retryable: false,
-      feedback_recommended: false,
       resolution: { kind: 'wait_for_current_response' },
     });
   });
@@ -42,7 +41,6 @@ describe('buildSendFailureError', () => {
       code: 'BB_CONVERSATION_BUSY',
       ownership: 'bb',
       retryable: false,
-      feedback_recommended: false,
       resolution: { kind: 'wait_for_current_response' },
     });
     expect(result.rawError).toBeUndefined();
@@ -55,7 +53,6 @@ describe('buildSendFailureError', () => {
 
     expect(result.code).toBe('BB_CONVERSATION_BUSY');
     expect(result.retryable).toBe(false);
-    expect(result.feedback_recommended).toBe(false);
     expect(result.rawError).toBeUndefined();
   });
 
@@ -80,7 +77,6 @@ describe('buildSendFailureError', () => {
       ownership: 'user_agent',
       detail: 'Bad gateway: ACP protocol is not connected.',
       retryable: true,
-      feedback_recommended: false,
       resolution: { kind: 'reconnect_agent', target: 'agent_settings' },
     });
   });
@@ -114,7 +110,6 @@ describe('buildSendFailureError', () => {
       detail: 'The existing workspace path "/tmp/Archive " is no longer supported for send or warmup.',
       workspacePath: '/tmp/Archive ',
       retryable: false,
-      feedback_recommended: false,
     });
   });
 

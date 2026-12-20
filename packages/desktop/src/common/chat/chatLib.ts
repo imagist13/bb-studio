@@ -153,10 +153,9 @@ export type AgentErrorResolutionKind =
   | 'check_provider_billing'
   | 'check_provider_base_url'
   | 'change_model'
-  | 'reduce_context'
-  | 'send_feedback';
+  | 'reduce_context';
 
-export type AgentErrorResolutionTarget = 'provider_settings' | 'agent_settings' | 'new_conversation' | 'feedback';
+export type AgentErrorResolutionTarget = 'provider_settings' | 'agent_settings' | 'new_conversation';
 
 export type AgentErrorResolution = {
   kind: AgentErrorResolutionKind;
@@ -179,7 +178,6 @@ export type AgentStreamErrorInfo = {
   detail?: string;
   workspacePath?: string;
   retryable?: boolean;
-  feedback_recommended?: boolean;
   resolution?: AgentErrorResolution;
   /**
    * Diagnostic summary of the original underlying error, preserved on
@@ -576,14 +574,12 @@ const AGENT_ERROR_RESOLUTION_KINDS = new Set<AgentErrorResolutionKind>([
   'check_provider_base_url',
   'change_model',
   'reduce_context',
-  'send_feedback',
 ]);
 
 const AGENT_ERROR_RESOLUTION_TARGETS = new Set<AgentErrorResolutionTarget>([
   'provider_settings',
   'agent_settings',
   'new_conversation',
-  'feedback',
 ]);
 
 export const normalizeAgentErrorResolution = (value: unknown): AgentErrorResolution | undefined => {
@@ -647,20 +643,10 @@ export const normalizeAgentStreamError = (value: unknown): AgentStreamErrorInfo 
   const detail = typeof value.detail === 'string' ? value.detail : undefined;
   const workspacePath = typeof value.workspacePath === 'string' ? value.workspacePath : undefined;
   const retryable = typeof value.retryable === 'boolean' ? value.retryable : undefined;
-  const feedback_recommended = typeof value.feedback_recommended === 'boolean' ? value.feedback_recommended : undefined;
   const resolution = normalizeAgentErrorResolution(value.resolution);
   const rawError = normalizeRawErrorSummary(value.rawError);
 
-  if (
-    !code &&
-    !ownership &&
-    !detail &&
-    !workspacePath &&
-    retryable === undefined &&
-    feedback_recommended === undefined &&
-    !resolution &&
-    !rawError
-  ) {
+  if (!code && !ownership && !detail && !workspacePath && retryable === undefined && !resolution && !rawError) {
     return undefined;
   }
 
@@ -671,7 +657,6 @@ export const normalizeAgentStreamError = (value: unknown): AgentStreamErrorInfo 
     ...(detail ? { detail } : {}),
     ...(workspacePath ? { workspacePath } : {}),
     ...(retryable !== undefined ? { retryable } : {}),
-    ...(feedback_recommended !== undefined ? { feedback_recommended } : {}),
     ...(resolution ? { resolution } : {}),
     ...(rawError ? { rawError } : {}),
   };

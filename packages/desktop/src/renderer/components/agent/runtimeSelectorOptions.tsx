@@ -7,6 +7,7 @@
 import type { AcpConfigSetStatus, AcpDerivedOption } from '@/renderer/hooks/agent/useAcpConfigOptions';
 import BbInlineSearchInput from '@/renderer/components/base/BbInlineSearchInput';
 import { Menu, Tooltip } from '@arco-design/web-react';
+import { CheckSmall } from '@icon-park/react';
 import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -53,9 +54,9 @@ export const RuntimeSelectorCheckedItem: React.FC<{
   children: React.ReactNode;
 }> = ({ selected, description, children }) => {
   const content = (
-    <div className='flex items-center gap-8px w-full min-w-0'>
-      <span aria-hidden='true' className='w-16px shrink-0 text-primary'>
-        {selected ? '\u2713' : ''}
+    <div data-runtime-selector-item='' className='flex items-center gap-8px w-full min-w-0'>
+      <span aria-hidden='true' className='flex w-14px shrink-0 items-center justify-center text-t-secondary'>
+        {selected ? <CheckSmall theme='outline' size='14' fill='currentColor' /> : null}
       </span>
       <span className='min-w-0 truncate'>{children}</span>
     </div>

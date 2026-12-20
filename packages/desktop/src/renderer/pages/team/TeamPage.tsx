@@ -28,6 +28,7 @@ import TeamChatView from './components/TeamChatView';
 import TeamAgentIdentity from './components/TeamAgentIdentity';
 import TeamViewToggle from './components/TeamViewToggle';
 import TeamActivityView from './activity/TeamActivityView';
+import TeamCollaborationView from './Collaboration';
 import TeamWarmupOverlay from './components/TeamWarmupOverlay';
 import { useTeamViewMode } from './hooks/useTeamViewMode';
 import { useTeamWarmup, type TeamWarmupMemberState, type TeamWarmupPhase } from './hooks/useTeamWarmup';
@@ -829,39 +830,15 @@ const TeamPageContent: React.FC<TeamPageContentProps> = ({
               onRetry={onRetryWarmup}
             />
             {viewMode === 'board' ? (
-              // 看板视图：只读展现全队 mailbox 与 task-board。
+              // Preserve the existing read-only mailbox and task board.
               <div className='flex-1 h-full min-w-0'>
                 <TeamActivityView team={team} />
               </div>
             ) : isSingleView ? (
-              // 单聊视图：全屏显示当前选中成员（activeSlotId），找不到时回退到 Leader。
-              (() => {
-                const assistant =
-                  assistants.find((candidate) => candidate.slot_id === activeSlotId) ?? leadAssistant ?? assistants[0];
-                if (!assistant) return null;
-                const isLeaderSlot = assistant.slot_id === leadAssistant?.slot_id;
-                return (
-                  <div className='flex-1 h-full'>
-                    <AssistantChatSlot
-                      assistant={assistant}
-                      team_id={team.id}
-                      isLeader={isLeaderSlot}
-                      color={colorOf(assistant.slot_id)}
-                      isFullscreen
-                      onToggleFullscreen={() => setViewMode('parallel')}
-                      teamRunView={teamRun.state}
-                      onTeamRunAck={teamRun.applyAck}
-                      onTeamSlotPaused={teamRun.applyLocalPause}
-                      onRunStateStale={teamRun.reconcile}
-                      warmupStatus={warmupRuntimeStatus.get(assistant.slot_id)?.status}
-                      fallbackAvailability={
-                        isLeaderSlot ? teamWarmupPhaseAvailability(warmupPhase) : assistant.context_reset.availability
-                      }
-                      warmupDisabled={isWarmingUp}
-                    />
-                  </div>
-                );
-              })()
+              // Focused team view: the primary Grok Bot-style collaboration conversation.
+              <div className='flex-1 h-full min-w-0'>
+                <TeamCollaborationView team={team} onTeamRunAck={teamRun.applyAck} />
+              </div>
             ) : (
               <>
                 {showLeftArrow && (

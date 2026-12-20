@@ -9,10 +9,11 @@ import type { AgentMetadata, ManagedAgent } from '@/renderer/utils/model/agentTy
 import { acpConversation, dialog, fs } from '@/common/adapter/ipcBridge';
 import { useAssistantList } from '@/renderer/hooks/assistant';
 import { resolveAvatarImageSrc } from '@/renderer/pages/settings/AssistantSettings/assistantUtils';
-import { resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
+import { isBuiltinAvatarGalleryOption, resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
 import { Alert, Avatar, Button, Collapse, Input, Message, Typography } from '@arco-design/web-react';
 import { CheckOne, CloseOne } from '@icon-park/react';
 import EmojiPicker from '@/renderer/components/chat/EmojiPicker';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 import CodeMirror from '@uiw/react-codemirror';
 import { json } from '@codemirror/lang-json';
 import { useThemeContext } from '@/renderer/hooks/context/ThemeContext';
@@ -213,7 +214,7 @@ const InlineAgentEditor: React.FC<InlineAgentEditorProps> = ({ agent, onSave, on
   const builtinAvatarOptions = useMemo(
     () =>
       builtinAssistants
-        .filter((assistant) => assistant.source === 'builtin' && assistant.avatar?.startsWith('/api/assistants/'))
+        .filter(isBuiltinAvatarGalleryOption)
         .map((assistant) => {
           const src = resolveAvatarImageSrc(assistant.avatar);
           if (!src) return null;
@@ -430,12 +431,17 @@ const InlineAgentEditor: React.FC<InlineAgentEditorProps> = ({ agent, onSave, on
                 size={48}
                 shape='square'
                 style={{
-                  backgroundColor: avatarPreview.kind === 'image' ? 'transparent' : 'var(--color-fill-3)',
+                  backgroundColor:
+                    avatarPreview.kind === 'image' || avatarPreview.kind === 'bot'
+                      ? 'transparent'
+                      : 'var(--color-fill-3)',
                   fontSize: 24,
                   borderRadius: 12,
                 }}
               >
-                {avatarPreview.kind === 'image' ? (
+                {avatarPreview.kind === 'bot' ? (
+                  <BotAvatarVisual type={avatarPreview.value} size={42} />
+                ) : avatarPreview.kind === 'image' ? (
                   <img src={avatarPreview.value} alt='' className='h-full w-full object-cover' />
                 ) : avatarPreview.kind === 'emoji' ? (
                   avatarPreview.value

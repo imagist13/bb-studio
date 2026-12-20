@@ -5,8 +5,11 @@
  */
 
 import { Button, Empty, Popover, Tabs } from '@arco-design/web-react';
+import { Robot } from '@icon-park/react';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import BotAvatarGallery from '@/renderer/components/agent/BotAvatarGallery';
+import { parseBotAvatarValue } from '@/renderer/utils/model/assistantAvatar';
 
 // Common emoji categories with popular emojis
 const EMOJI_CATEGORIES = {
@@ -457,7 +460,7 @@ const EmojiPicker: React.FC<EmojiPickerProps> = ({
   const { t } = useTranslation();
   const [visible, setVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('smileys');
-  const [activeTab, setActiveTab] = useState<'emoji' | 'builtin'>('emoji');
+  const [activeTab, setActiveTab] = useState<'emoji' | 'builtin' | 'bot'>('bot');
 
   // Load recent emojis from localStorage
   const recentEmojis = useMemo(() => {
@@ -523,7 +526,9 @@ const EmojiPicker: React.FC<EmojiPickerProps> = ({
     }
 
     const hasMatchingBuiltinAvatar = builtinAvatars.some((avatarOption) => avatarOption.src === value);
-    setActiveTab(hasMatchingBuiltinAvatar ? 'builtin' : 'emoji');
+    const hasBotAvatar = Boolean(parseBotAvatarValue(value));
+    const hasEmojiValue = Boolean(value && !/^(data:|https?:|\/)/i.test(value));
+    setActiveTab(hasMatchingBuiltinAvatar ? 'builtin' : hasBotAvatar ? 'bot' : hasEmojiValue ? 'emoji' : 'bot');
   }, [builtinAvatars, value, visible]);
 
   const emojiPickerContent = (
@@ -595,37 +600,45 @@ const EmojiPicker: React.FC<EmojiPickerProps> = ({
     </div>
   );
 
-  const pickerContent =
-    builtinAvatars.length > 0 ? (
-      <div className='w-280px'>
-        <Tabs activeTab={activeTab} onChange={(key) => setActiveTab(key as 'emoji' | 'builtin')} size='small'>
-          <Tabs.TabPane
-            key='builtin'
-            title={
-              <span className='flex items-center gap-4px'>
-                <span aria-hidden='true'>👤</span>{' '}
-                <span>{t('settings.assistantAvatarBuiltinTab', { defaultValue: 'Built-in' })}</span>
-              </span>
-            }
-          >
-            {builtinAvatarContent}
-          </Tabs.TabPane>
-          <Tabs.TabPane
-            key='emoji'
-            title={
-              <span className='flex items-center gap-4px'>
-                <span aria-hidden='true'>🙂</span>{' '}
-                <span>{t('settings.assistantAvatarEmojiTab', { defaultValue: 'Emoji' })}</span>
-              </span>
-            }
-          >
-            {emojiPickerContent}
-          </Tabs.TabPane>
-        </Tabs>
-      </div>
-    ) : (
-      emojiPickerContent
-    );
+  const pickerContent = (
+    <div>
+      <Tabs activeTab={activeTab} onChange={(key) => setActiveTab(key as 'emoji' | 'builtin' | 'bot')} size='small'>
+        <Tabs.TabPane
+          key='builtin'
+          title={
+            <span className='flex items-center gap-4px'>
+              <span aria-hidden='true'>👤</span>{' '}
+              <span>{t('settings.assistantAvatarBuiltinTab', { defaultValue: 'Built-in' })}</span>
+            </span>
+          }
+        >
+          {builtinAvatarContent}
+        </Tabs.TabPane>
+        <Tabs.TabPane
+          key='bot'
+          title={
+            <span className='flex items-center gap-4px'>
+              <Robot theme='outline' size={14} />
+              <span>{t('settings.assistantAvatarBotTab', { defaultValue: 'Bot avatars' })}</span>
+            </span>
+          }
+        >
+          <BotAvatarGallery value={value} onSelect={handleSelectBuiltinAvatar} />
+        </Tabs.TabPane>
+        <Tabs.TabPane
+          key='emoji'
+          title={
+            <span className='flex items-center gap-4px'>
+              <span aria-hidden='true'>🙂</span>{' '}
+              <span>{t('settings.assistantAvatarEmojiTab', { defaultValue: 'Emoji' })}</span>
+            </span>
+          }
+        >
+          {emojiPickerContent}
+        </Tabs.TabPane>
+      </Tabs>
+    </div>
+  );
 
   return (
     <Popover

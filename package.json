@@ -113,6 +113,7 @@
     "@xmldom/xmldom": "^0.8.11",
     "bcryptjs": "^2.4.3",
     "better-sqlite3": "^12.4.1",
+    "bot-avatars": "0.2.2",
     "buffer": "^6.0.3",
     "builder-util-runtime": "9.5.1",
     "classnames": "^2.5.1",

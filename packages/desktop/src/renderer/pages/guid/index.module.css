@@ -237,14 +237,14 @@
 .wsDropdown {
   background: var(--bg-base, #fff);
   border: 1px solid var(--color-border-2);
-  border-radius: 12px;
-  padding: 6px;
-  box-shadow:
-    0 10px 32px rgba(0, 0, 0, 0.1),
-    0 2px 6px rgba(0, 0, 0, 0.06);
-  min-width: 230px;
-  max-height: 360px;
+  border-radius: 8px;
+  padding: 4px;
+  box-shadow: var(--bb-overlay-shadow);
+  min-width: 236px;
+  max-height: 340px;
   overflow-y: auto;
+  scrollbar-color: var(--color-fill-3) transparent;
+  scrollbar-width: thin;
 }
 
 .wsDropdownSearch {
@@ -274,13 +274,14 @@
 .wsDropdownItem {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 7px 10px;
-  border-radius: 8px;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 5px;
   cursor: pointer;
   font-size: 13px;
   color: var(--color-text-1);
-  transition: background 0.1s;
+  line-height: 20px;
+  transition: background-color 0.1s;
 }
 
 .wsDropdownItem:hover {
@@ -288,17 +289,17 @@
 }
 
 .wsDropdownItemActive {
-  color: var(--aou-7);
-  font-weight: 600;
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+  font-weight: 500;
 }
 
 .wsDropdownItemAccent {
-  color: var(--aou-7);
+  color: var(--color-text-1);
 }
 
 .wsDropdownItemMuted {
   color: var(--color-text-2);
-  font-style: italic;
 }
 
 .wsDropdownItemMuted:hover {
@@ -307,13 +308,13 @@
 
 .wsDropdownItemMutedDisabled {
   color: var(--color-text-3);
-  font-style: italic;
+  cursor: default;
 }
 
 .wsDropdownSep {
   height: 1px;
   background: var(--color-border-2);
-  margin: 4px 0;
+  margin: 4px 6px;
 }
 
 .lightPlaceholder::placeholder {
@@ -483,11 +484,6 @@
 :global([data-theme='dark']) .assistantSelectorInactive {
   opacity: 1;
   color: var(--aou-9) !important;
-}
-
-/* 底部快捷按钮：基础间距 + 安全区 */
-.guidQuickActions {
-  bottom: calc(32px + env(safe-area-inset-bottom, 0px));
 }
 
 @media (max-width: 768px) {

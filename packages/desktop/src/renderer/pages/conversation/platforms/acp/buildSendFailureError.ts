@@ -43,7 +43,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       detail: message,
       ...(workspacePath ? { workspacePath } : {}),
       retryable: false,
-      feedback_recommended: false,
     };
   }
 
@@ -54,7 +53,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       ownership: 'bb',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -65,7 +63,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       ownership: 'bb',
       detail: message,
       retryable: false,
-      feedback_recommended: false,
     };
   }
 
@@ -76,7 +73,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       ownership: 'user_agent',
       detail: message,
       retryable: true,
-      feedback_recommended: false,
       resolution: { kind: 'reconnect_agent', target: 'agent_settings' },
     };
   }
@@ -88,7 +84,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       ownership: 'unknown_upstream',
       detail: message,
       retryable: true,
-      feedback_recommended: true,
     };
   }
 
@@ -100,7 +95,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
       ownership: 'bb',
       detail: message,
       retryable: false,
-      feedback_recommended: false,
       ...(busyError.kind === 'active_turn' ? { resolution: { kind: 'wait_for_current_response' as const } } : {}),
     };
   }
@@ -115,7 +109,6 @@ export const buildSendFailureError = (error: unknown, message: string): AgentStr
     ownership: 'bb',
     detail: message,
     retryable: true,
-    feedback_recommended: true,
     ...(rawError ? { rawError } : {}),
   };
 };

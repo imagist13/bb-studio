@@ -3,6 +3,7 @@ import type { PresetAssistantInfo } from '@/renderer/hooks/agent/usePresetAssist
 import { resolveAssistantAvatar } from '@/renderer/utils/model/assistantAvatar';
 import { resolveAgentLogo } from '@/renderer/utils/model/agentLogo';
 import type { AgentLogoMap } from '@/renderer/utils/model/agentLogo';
+import type { BotAvatarType } from 'bot-avatars';
 
 /**
  * Resolve the effective runtime backend for a conversation.
@@ -43,6 +44,11 @@ export function resolveConversationBackend(
 
 export type ConversationLeadingMark =
   | {
+      kind: 'bot';
+      value: BotAvatarType;
+      label: string;
+    }
+  | {
       kind: 'emoji';
       value: string;
       label: string;
@@ -74,6 +80,14 @@ export function resolveConversationLeadingMark(
       };
     }
 
+    if (assistantInfo.botAvatar) {
+      return {
+        kind: 'bot',
+        value: assistantInfo.botAvatar,
+        label: assistantInfo.name,
+      };
+    }
+
     return assistantInfo.isEmoji
       ? {
           kind: 'emoji',
@@ -90,6 +104,13 @@ export function resolveConversationLeadingMark(
   if (conversation.assistant) {
     const assistantLabel = conversation.assistant.name.trim() || conversation.assistant.id;
     const assistantAvatar = resolveAssistantAvatar(conversation.assistant.avatar);
+    if (assistantAvatar.kind === 'bot') {
+      return {
+        kind: 'bot',
+        value: assistantAvatar.value,
+        label: assistantLabel,
+      };
+    }
     if (assistantAvatar.kind === 'emoji') {
       return {
         kind: 'emoji',

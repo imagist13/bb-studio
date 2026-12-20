@@ -138,8 +138,8 @@ const Layout: React.FC<{
     setCollapsed((previous) => !previous);
   }, []);
   useConversationShortcuts({ navigate, toggleSider });
-  // Expose navigate to code running outside the Router tree (e.g. the globally
-  // mounted FeedbackReportModal's "via chat" action).
+  // Expose navigate to assistant helpers that can be invoked outside a
+  // component's immediate Router subtree.
   useEffect(() => {
     setGlobalNavigate(navigate);
     return () => setGlobalNavigate(null);

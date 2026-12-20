@@ -12,6 +12,7 @@ import { formatDateTime } from '@/renderer/services/i18n/format';
 import { usePresetAssistantInfo } from '@/renderer/hooks/agent/usePresetAssistantInfo';
 import { useAgentLogos } from '@/renderer/utils/model/agentLogo';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 import { resolveConversationLeadingMark } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { blockMobileInputFocus, blurActiveElement } from '@/renderer/utils/ui/focus';
 import { isPrimaryApplicationShortcut } from '@/renderer/utils/ui/keyboardShortcuts';
@@ -106,6 +107,9 @@ const ConversationAgentMark: React.FC<{ conversation: IMessageSearchItem['conver
   const logos = useAgentLogos();
   const { info: assistantInfo } = usePresetAssistantInfo(conversation);
   const leadingMark = resolveConversationLeadingMark(conversation, assistantInfo, logos);
+  if (leadingMark.kind === 'bot') {
+    return <BotAvatarVisual type={leadingMark.value} size={24} paused />;
+  }
   if (leadingMark.kind === 'emoji') {
     return (
       <span className='text-18px leading-none flex-shrink-0' title={leadingMark.label}>

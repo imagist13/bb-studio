@@ -2,15 +2,10 @@
  * @license
  * Copyright 2025 BBUI (bbui.dev)
  * SPDX-License-Identifier: Apache-2.0
- *
- * ButlerDiagnoseButton — the "Ask the Butler" chip mounted next to
- * FeedbackButton on conversation error surfaces. Clicking it must hand a
- * diagnosis prompt containing the error text to the talk-to-butler flow
- * (the same flow behind the report modal's "Solve via chat").
  */
 
 import React from 'react';
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 

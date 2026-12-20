@@ -103,8 +103,8 @@
   },
   "view": {
     "label": "视图",
+    "single": "专注",
     "parallel": "并行",
-    "single": "单聊",
     "board": "看板"
   },
   "warmup": {
@@ -152,6 +152,17 @@
     "sender": "团队",
     "contextResetSuccess": "已为 {{memberName}} 开始新上下文。",
     "contextResetRuntimeFailed": "已为 {{memberName}} 重置上下文，但代理重新启动失败。"
+  },
+  "collaboration": {
+    "placeholder": "告诉团队下一步要做什么…",
+    "send": "发送",
+    "leaderRole": "Leader",
+    "memberRole": "成员",
+    "sendFailed": "消息发送失败，请重试。",
+    "emptyDescription": "描述你想得到的结果，Leader 会协调成员，并在这里持续汇报进展。",
+    "loadFailed": "团队动态加载失败。",
+    "working_one": "{{name}} 正在工作",
+    "taskAssignedTo": "由 {{name}} 负责"
   },
   "activity": {
     "control": {

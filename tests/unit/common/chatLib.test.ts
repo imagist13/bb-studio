@@ -466,7 +466,6 @@ describe('transformMessage', () => {
         detail: 'Provider returned 401.',
         workspacePath: '/tmp/provider-test',
         retryable: false,
-        feedback_recommended: false,
         resolution: {
           kind: 'check_provider_credentials',
           target: 'provider_settings',
@@ -487,7 +486,6 @@ describe('transformMessage', () => {
       detail: 'Provider returned 401.',
       workspacePath: '/tmp/provider-test',
       retryable: false,
-      feedback_recommended: false,
       resolution: {
         kind: 'check_provider_credentials',
         target: 'provider_settings',
@@ -509,10 +507,9 @@ describe('transformMessage', () => {
           ownership: 'bb',
           detail: 'Failed to write Codex sandbox config',
           retryable: true,
-          feedback_recommended: true,
           resolution: {
-            kind: 'send_feedback',
-            target: 'feedback',
+            kind: 'start_new_session',
+            target: 'new_conversation',
           },
         },
       },
@@ -529,10 +526,9 @@ describe('transformMessage', () => {
       ownership: 'bb',
       detail: 'Failed to write Codex sandbox config',
       retryable: true,
-      feedback_recommended: true,
       resolution: {
-        kind: 'send_feedback',
-        target: 'feedback',
+        kind: 'start_new_session',
+        target: 'new_conversation',
       },
     });
   });

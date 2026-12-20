@@ -2,6 +2,7 @@ import React from 'react';
 import { Robot } from '@icon-park/react';
 import { resolveAssistantAvatar } from '@renderer/utils/model/assistantAvatar';
 import ThemedLogo from '@/renderer/components/agent/ThemedLogo';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 import { resolveAssistantName } from '@renderer/utils/model/assistantDisplay';
 import { assistantRuntimeKey, type Assistant } from '@/common/types/agent/assistantTypes';
 
@@ -66,7 +67,9 @@ export const AssistantOptionLabel: React.FC<AssistantOptionLabelProps> = ({
     : `flex h-32px w-32px shrink-0 items-center justify-center rounded-8px ${avatarToneClass}`;
   const nameClass = muted ? 'text-t-tertiary' : 'text-t-primary';
   const avatarNode =
-    avatar.kind === 'image' ? (
+    avatar.kind === 'bot' ? (
+      <BotAvatarVisual type={avatar.value} size={isLarge ? 24 : 22} paused={muted} />
+    ) : avatar.kind === 'image' ? (
       <ThemedLogo
         src={avatar.value}
         alt={assistant.name}

@@ -174,6 +174,16 @@ vi.mock('@/renderer/pages/team/components/TeamChatView', () => ({
   default: ({ conversation: c }: { conversation: TChatConversation }) => <div data-testid={`team-chat-view-${c.id}`} />,
 }));
 
+vi.mock('@/renderer/pages/team/Collaboration', () => ({
+  __esModule: true,
+  default: () => <div data-testid='team-collaboration-view' />,
+}));
+
+vi.mock('@/renderer/pages/team/activity/TeamActivityView', () => ({
+  __esModule: true,
+  default: () => <div data-testid='team-activity-view' />,
+}));
+
 // Isolate TeamPage from the workspace sider: the real ChatSlider subtree pulls
 // in its own ipcBridge.conversation.* subscriptions. Mocking it keeps the test
 // focused on warmup wiring instead of ChatSlider internals.
@@ -210,6 +220,9 @@ describe('TeamPage teammate warmup wiring', () => {
     for (const key of Object.keys(teamEventHandlers)) delete teamEventHandlers[key];
     getConversationOrNullMock.mockImplementation(async (id: string) => conversation({ id, name: id }));
     localStorage.clear();
+    // This suite exercises the existing parallel member controls, not the new
+    // focused default view.
+    localStorage.setItem('team-view-mode-team-1', 'parallel');
   });
 
   it('withholds the trigger while the team is warming (isWarmingUp)', async () => {
@@ -225,6 +238,30 @@ describe('TeamPage teammate warmup wiring', () => {
     await waitFor(() => expect(acpSelectorPropsBySlot.get('member-conv')?.status).toBe('dormant'));
     expect(acpSelectorPropsBySlot.get('member-conv')?.trigger).toBeUndefined();
     expect(screen.getByRole('button', { name: 'team.agentActions.label' })).toBeInTheDocument();
+  });
+
+  it('uses the Grok Bot-style collaboration view as the default team page', () => {
+    localStorage.clear();
+
+    render(
+      <MemoryRouter>
+        <TeamPage team={team()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('team-collaboration-view')).toBeInTheDocument();
+  });
+
+  it('keeps the existing board available as a secondary team page', () => {
+    localStorage.setItem('team-view-mode-team-1', 'board');
+
+    render(
+      <MemoryRouter>
+        <TeamPage team={team()} />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('team-activity-view')).toBeInTheDocument();
   });
 
   it('wires the trigger to attachAgent once warming finishes, and reflects runtime status', async () => {

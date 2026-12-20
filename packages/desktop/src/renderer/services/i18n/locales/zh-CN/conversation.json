@@ -12,9 +12,6 @@
     "clearWorkspace": "移除项目",
     "openFolder": "打开文件夹",
     "none": "无",
-    "quickActionsTitle": "BBUI 能做什么？",
-    "quickActionFeedback": "反馈问题",
-    "quickActionStar": "喜欢我们？点个星吧",
     "skillsMarket": "BBUI Skills Market",
     "skillsMarketDesc": "按需搜索并调用社区 Skills，一次配置，所有Agent通用。",
     "skillsMarketDetails": "详情 >>"
@@ -138,8 +135,7 @@
       "check_provider_billing": "请检查模型服务商的余额、额度或配额。",
       "check_provider_base_url": "请检查模型服务商的 Base URL、接口路径、代理和 API 兼容性。",
       "change_model": "请选择当前账号可用且支持该请求的模型。",
-      "reduce_context": "请减少消息内容、引用文件或上下文大小后重试。",
-      "send_feedback": "请提交反馈并附带日志，方便团队排查。"
+      "reduce_context": "请减少消息内容、引用文件或上下文大小后重试。"
     },
     "ownership": {
       "bb": "应用",

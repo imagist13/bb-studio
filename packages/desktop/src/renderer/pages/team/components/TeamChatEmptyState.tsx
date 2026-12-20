@@ -10,6 +10,7 @@ import { usePresetAssistantInfo } from '@renderer/hooks/agent/usePresetAssistant
 import { resolveConversationBackend } from '@/renderer/pages/conversation/utils/conversationAssistantIdentity';
 import { useTeammateColor } from '../identity/TeamIdentityContext';
 import { Robot } from '@icon-park/react';
+import { BotAvatarVisual } from '@/renderer/components/agent/BotAvatarGallery';
 
 const useAcpDraft = getSendBoxDraftHook('acp', { _type: 'acp', atPath: [], content: '', uploadFile: [] });
 const useBbrsDraft = getSendBoxDraftHook('bbrs', { _type: 'bbrs', atPath: [], content: '', uploadFile: [] });
@@ -105,6 +106,9 @@ const TeamChatEmptyState: React.FC<Props> = ({
 
   const renderAvatar = () => {
     if (presetInfo) {
+      if (presetInfo.botAvatar) {
+        return <BotAvatarVisual type={presetInfo.botAvatar} size={64} />;
+      }
       if (presetInfo.isFallback) {
         return (
           <span className='w-48px h-48px rounded-8px flex items-center justify-center bg-fill-2'>
@@ -126,6 +130,9 @@ const TeamChatEmptyState: React.FC<Props> = ({
           className='w-48px h-48px object-contain rounded-8px opacity-90'
         />
       );
+    }
+    if (agentAvatar.kind === 'bot') {
+      return <BotAvatarVisual type={agentAvatar.value} size={64} />;
     }
     if (agentAvatar.kind === 'image') {
       return (

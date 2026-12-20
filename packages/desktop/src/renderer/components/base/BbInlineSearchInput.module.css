@@ -11,10 +11,19 @@
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: var(--color-fill-2);
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: var(--color-fill-1);
+  transition:
+    border-color 0.12s,
+    background-color 0.12s;
+}
+
+.searchbar:focus-within {
+  border-color: var(--color-border-2);
+  background: var(--bg-2);
 }
 
 .icon {

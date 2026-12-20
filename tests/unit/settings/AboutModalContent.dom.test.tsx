@@ -58,10 +58,6 @@ vi.mock('@/renderer/components/settings/SettingsModal/settingsViewContext', () =
   useSettingsViewMode: () => 'modal',
 }));
 
-vi.mock('@/renderer/components/settings/SettingsModal/contents/FeedbackReportModal', () => ({
-  default: () => null,
-}));
-
 import AboutModalContent from '@/renderer/components/settings/SettingsModal/contents/AboutModalContent';
 import { setUpdateReadyState } from '@/renderer/components/settings/updateReadyState';
 
@@ -81,6 +77,13 @@ describe('AboutModalContent update ready state', () => {
     cleanup();
     vi.clearAllMocks();
     vi.unstubAllGlobals();
+  });
+
+  it('does not expose the legacy contact link in About', () => {
+    render(<AboutModalContent />);
+
+    expect(screen.queryByText('settings.contactMe')).not.toBeInTheDocument();
+    expect(screen.getByText('settings.officialWebsite')).toBeInTheDocument();
   });
 
   it('replaces check update with ready-to-install when an update package is ready', async () => {

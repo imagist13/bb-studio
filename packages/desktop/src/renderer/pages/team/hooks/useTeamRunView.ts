@@ -1,5 +1,6 @@
 import { ipcBridge } from '@/common';
 import { normalizeTeamStatus } from '@/common/adapter/teamMapper';
+import { refreshCurrentExplorerRoots } from '@/renderer/pages/conversation/explorer/explorerStore';
 import type {
   ITeamChildTurnEvent,
   ITeamRunAck,
@@ -19,6 +20,7 @@ const TERMINAL_RUN_STATUSES = new Set<TeamRunStatus>(['completed', 'cancelled', 
 const TERMINAL_AGENT_STATUSES = new Set(['idle', 'completed', 'failed', 'dormant']);
 const ORPHAN_RECONCILE_DELAY_MS = 500;
 const AGENT_STATUS_RECONCILE_DELAY_MS = 250;
+const WORKSPACE_REFRESH_DELAY_MS = 350;
 
 export type TeamRunViewState = {
   activeRun?: TeamRunViewRun;
@@ -103,16 +105,75 @@ const hasOrphanedProcessingWork = (state: TeamRunViewState): boolean => {
   );
 };
 
+const isTeamRunProcessing = (state: TeamRunViewState): boolean => {
+  if (state.activeRun) return true;
+  return Object.values(state.slotWorkBySlot).some(
+    (work) =>
+      work &&
+      work.state !== 'paused' &&
+      (work.state === 'queued' ||
+        work.state === 'starting' ||
+        work.state === 'running' ||
+        work.queued_foreground_count > 0 ||
+        work.queued_background_count > 0)
+  );
+};
+
 export const useTeamRunView = (team_id: string) => {
   const [state, setState] = useState<TeamRunViewState>(emptyState);
   const reconcileSeq = useRef(0);
   const liveEventVersion = useRef(0);
+  const workspaceProcessingRef = useRef(false);
+  const workspaceRefreshTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const workspaceTeamIdRef = useRef(team_id);
 
   useEffect(() => {
     reconcileSeq.current += 1;
     liveEventVersion.current += 1;
     setState(emptyState);
   }, [team_id]);
+
+  // Team members write files before their final runtime event. Refresh watched
+  // Explorer roots once the whole team becomes idle, after a short settle window
+  // that lets filesystem events coalesce and avoids racing the final write.
+  useEffect(() => {
+    const processing = isTeamRunProcessing(state);
+    if (workspaceTeamIdRef.current !== team_id) {
+      workspaceTeamIdRef.current = team_id;
+      workspaceProcessingRef.current = processing;
+      if (workspaceRefreshTimerRef.current) {
+        clearTimeout(workspaceRefreshTimerRef.current);
+        workspaceRefreshTimerRef.current = undefined;
+      }
+      return;
+    }
+
+    const wasProcessing = workspaceProcessingRef.current;
+    workspaceProcessingRef.current = processing;
+    if (processing) {
+      if (workspaceRefreshTimerRef.current) {
+        clearTimeout(workspaceRefreshTimerRef.current);
+        workspaceRefreshTimerRef.current = undefined;
+      }
+      return;
+    }
+    if (!wasProcessing) return;
+
+    workspaceRefreshTimerRef.current = setTimeout(() => {
+      workspaceRefreshTimerRef.current = undefined;
+      void refreshCurrentExplorerRoots();
+    }, WORKSPACE_REFRESH_DELAY_MS);
+  }, [state, team_id]);
+
+  useEffect(
+    () => () => {
+      if (workspaceRefreshTimerRef.current) {
+        clearTimeout(workspaceRefreshTimerRef.current);
+        workspaceRefreshTimerRef.current = undefined;
+      }
+    },
+    []
+  );
 
   const reconcile = useCallback(
     async (source = 'manual'): Promise<TeamRunReconcileResult> => {
