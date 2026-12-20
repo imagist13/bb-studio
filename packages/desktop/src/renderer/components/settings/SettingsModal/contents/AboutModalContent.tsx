@@ -117,11 +117,6 @@ const AboutModalContent: React.FC = () => {
       icon: <Right theme='outline' size='16' className='rtl-mirror' />,
     },
     {
-      title: t('settings.contactMe'),
-      url: 'https://x.com/WailiVery',
-      icon: <Right theme='outline' size='16' className='rtl-mirror' />,
-    },
-    {
       title: t('settings.officialWebsite'),
       url: 'https://www.bbui.dev',
       icon: <Right theme='outline' size='16' className='rtl-mirror' />,

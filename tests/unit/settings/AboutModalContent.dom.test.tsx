@@ -79,6 +79,13 @@ describe('AboutModalContent update ready state', () => {
     vi.unstubAllGlobals();
   });
 
+  it('does not expose the legacy contact link in About', () => {
+    render(<AboutModalContent />);
+
+    expect(screen.queryByText('settings.contactMe')).not.toBeInTheDocument();
+    expect(screen.getByText('settings.officialWebsite')).toBeInTheDocument();
+  });
+
   it('replaces check update with ready-to-install when an update package is ready', async () => {
     render(<AboutModalContent />);
 
