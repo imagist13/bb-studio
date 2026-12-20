@@ -62,15 +62,12 @@ const SiderFooter: React.FC<SiderFooterProps> = ({
       <div className={classNames('flex', collapsed ? 'flex-col gap-2px' : 'items-center gap-2px')}>
         <Tooltip {...siderTooltipProps} content={isSettings ? t('common.back') : t('common.settings')} position='right'>
           <div
+            data-testid='sider-primary-action'
             onClick={onSettingsClick}
             className={classNames(
-              'group h-34px flex items-center rd-0.5rem cursor-pointer transition-colors',
+              'group h-34px flex items-center rd-0.5rem cursor-pointer transition-colors hover:bg-fill-3 active:bg-fill-4',
               collapsed ? 'w-full justify-center' : 'flex-1 min-w-0 justify-start gap-8px ps-10px pe-8px',
-              isMobile && 'sider-footer-btn-mobile',
-              {
-                'bg-fill-3': isSettings,
-                'hover:bg-fill-3 active:bg-fill-4': !isSettings,
-              }
+              isMobile && 'sider-footer-btn-mobile'
             )}
           >
             <span className='size-22px flex items-center justify-center shrink-0 text-t-secondary'>{settingsIcon}</span>
